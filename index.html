@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>EuropeHotels.eu – náhled mapového vyhledávání</title>
+<meta name="description" content="Náhled katalogu ubytování EuropeHotels.eu: hledání podle mapy států, regionů a okresů.">
+<meta name="theme-color" content="#333333">
+<link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="nahled-pruh"><span data-i18n="preview">Náhled – ukázková verze, ne finální web</span><span class="nahled-pruh__zdroj"> · <span data-i18n="previewSrc">data z penzion-hotel.cz</span></span></div>
+
+<header class="menu-pruh">
+  <nav class="menu" aria-label="Hlavní navigace">
+    <a href="#" class="aktivni" aria-current="page" data-i18n="navHome">úvod</a>
+    <a href="#mapa-sekce" data-i18n="navMap">mapa ubytování</a>
+    <a href="#o-katalogu" data-i18n="navAbout">o katalogu</a>
+    <a href="#pro-hotely" data-i18n="navHotels">pro hotely</a>
+    <a href="blog.html" data-i18n="navBlog">novinky</a>
+  </nav>
+  <div class="jazyk" id="jazyk">
+    <button type="button" class="jazyk__tl" aria-haspopup="menu" aria-expanded="false" aria-controls="jazyk-seznam" aria-label="Jazyk: Čeština">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M1.8 8h12.4M8 1.7c1.8 1.8 2.6 3.9 2.6 6.3S9.8 12.5 8 14.3M8 1.7C6.2 3.5 5.4 5.6 5.4 8s.8 4.5 2.6 6.3"/></svg>
+      <span class="jazyk__kod">CZ</span>
+      <svg class="jazyk__sipka" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 3.5 3 3 3-3"/></svg>
+    </button>
+    <ul class="jazyk__seznam" id="jazyk-seznam" role="menu" hidden></ul>
+  </div>
+</header>
+
+<!-- Láďa 20. 12. 22:40: mapa nahoru mezi doménu a „Najděte ubytování v celé Evropě“ -->
+<div class="horni">
+  <div class="horni__in">
+    <a class="znacka" href="#">EUROPEHOTELS.EU</a>
+    <form class="hledat hledat--horni" role="search" id="hledat-form" autocomplete="off">
+        <svg class="hledat__ik" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5"/><path d="m13.5 13.5 4.5 4.5"/></svg>
+        <label for="q" class="sr" data-i18n="searchLabel">Hledat ubytování</label>
+        <input id="q" class="hledat__pole" type="search" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="naseptavac" aria-autocomplete="list">
+        <button type="submit" class="hledat__tl" data-i18n="searchBtn">Vyhledat</button>
+        <ul id="naseptavac" class="naseptavac" role="listbox" hidden></ul>
+      </form>
+  </div>
+</div>
+
+<main class="hledani" id="mapa-sekce">
+  <nav class="drobecky" aria-label="Drobečková navigace"><ol id="drobecky"></ol></nav>
+  <div class="plocha">
+    <div class="levy">
+    <section class="mapa-box" aria-label="Mapa">
+      <svg id="mapa" role="img" aria-labelledby="mapa-popis"><title id="mapa-popis">Mapa Evropy s počty ubytování</title></svg>
+      <div id="tooltip" class="tooltip" hidden></div>
+      <div class="legenda" id="legenda"></div>
+      <button type="button" class="zpet" id="zpet" hidden></button>
+      <div class="mapa-ovl" role="group" aria-label="Mapa">
+        <button type="button" class="mapa-ovl__evropa" id="zoom-evropa" data-i18n="allEurope">Celá Evropa</button>
+        <button type="button" id="zoom-plus" aria-label="Přiblížit">+</button>
+        <button type="button" id="zoom-minus" aria-label="Oddálit">−</button>
+      </div>
+      <p class="mapa-dotyk" data-i18n="zoomTouch">Dvěma prsty přiblížíte a posunete</p>
+      <div class="mapa-napoveda" id="mapa-napoveda" role="status" hidden></div>
+    </section>
+    <section class="pod-mapou" id="pod-mapou" aria-label="Oblasti"></section>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+</main>
+
+<section class="hero hero--pod-mapou" aria-labelledby="hero-nadpis">
+  <div class="hero__foto" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 899px)" srcset="video/poster-720x1280.webp" width="720" height="1280">
+      <img src="video/poster-1920.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+    </picture>
+    <!-- drone shot: Pexels 33438475 (Oskar Gross), zdroj vybírá app.js podle šířky okna -->
+    <video class="hero__video" id="hero-video" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+  </div>
+  <div class="hero__in">
+    <div class="hero__titul">
+      <h1 class="hero__nadpis" id="hero-nadpis" data-i18n="heroTitle">Najděte ubytování v celé Evropě</h1>
+      <p class="hero__pod" id="hero-pod"></p>
+      
+      <div class="rychle" id="rychle" aria-label="Rychlé hledání"></div>
+    </div>
+  </div>
+</section>
+
+<section class="tipy" aria-labelledby="tipy-nadpis">
+  <div class="tipy__hlava">
+    <h2 id="tipy-nadpis">Oblasti s největší nabídkou</h2>
+    <p id="tipy-pod">Turistické oblasti seřazené podle počtu ubytování v katalogu</p>
+  </div>
+  <div class="tipy__staty" id="tipy-staty" role="group" aria-label="Stát"></div>
+  <ul class="tipy__mrizka" id="tipy"></ul>
+</section>
+
+<section class="videa" id="videa" aria-labelledby="videa-nadpis">
+  <div class="videa__in">
+    <div class="tipy__hlava">
+      <h2 id="videa-nadpis" data-i18n="videosTitle">Videa</h2>
+      <p data-i18n="videosSub">Videa z oblastí v katalogu. Přehrají se až po kliknutí.</p>
+    </div>
+    <ul class="videa__seznam" id="videa-seznam"></ul>
+  </div>
+</section>
+
+<section class="prohotely" id="o-katalogu">
+  <div class="prohotely__in" id="pro-hotely">
+    <div class="prohotely__text">
+      <p class="prohotely__stit" data-i18n="hotelsKicker">Pro hotely a penziony</p>
+      <h2 data-i18n="hotelsTitle">Hosté rezervují přímo u vás</h2>
+      <p data-i18n="hotelsText">EuropeHotels.eu je katalog, ne cestovní kancelář. Hosté si u nás vyberou a pokračují rovnou na váš web nebo rezervační formulář.</p>
+    </div>
+    <ul class="prohotely__body">
+      <li><b data-i18n="hp1t">Roční poplatek</b><span data-i18n="hp1">Zápis platíte jednou ročně. Z rezervací si nebereme provizi.</span></li>
+      <li><b data-i18n="hp2t">Odkaz přímo na váš web</b><span data-i18n="hp2">U ubytování vede tlačítko na váš web nebo rezervační formulář.</span></li>
+      <li><b data-i18n="hp3t">Měsíční statistika</b><span data-i18n="hp3">Jednou měsíčně uvidíte, kolik lidí si váš zápis prohlédlo a kolik jich přešlo na váš web.</span></li>
+    </ul>
+    <a class="prohotely__tl" href="https://www.penzion-hotel.cz/cz/kontakt.html" target="_blank" rel="noopener" data-i18n="hotelsBtn">Kontaktovat nás</a>
+  </div>
+</section>
+
+<footer class="paticka">
+  <div class="paticka__nahled">
+    <b data-i18n="footPreviewTitle">Náhled, ne finální verze</b>
+    <span data-i18n="footPreviewText">Ukázka pro majitele katalogu. Vzhled, texty i funkce se ještě budou upravovat. Ubytování jsou převzatá z katalogu penzion-hotel.cz, ceny a dostupnost vždy ověřte u ubytovatele.</span>
+  </div>
+  <div class="paticka__in">
+    <div>
+      <p class="paticka__znacka">EUROPEHOTELS.EU</p>
+      <p><span data-i18n="footPreview">ukázková verze katalogu, údaje o ubytování převzaty z penzion-hotel.cz</span> (<span id="snapshot"></span>).</p>
+    </div>
+    <nav class="paticka__odkazy" aria-label="Patička">
+      <a href="#mapa-sekce" data-i18n="navMap">mapa ubytování</a>
+      <a href="#pro-hotely" data-i18n="navHotels">pro hotely</a>
+      <a href="blog.html" data-i18n="navBlog">novinky</a>
+      <a href="#videa" data-i18n="navVideos">videa</a>
+      <a href="https://www.penzion-hotel.cz/cz/kontakt.html" target="_blank" rel="noopener" data-i18n="contact">kontakt</a>
+    </nav>
+  </div>
+  <p class="zdroje">
+    <span data-i18n="srcBounds">Administrativní hranice</span>: © EuroGeographics pro administrativní hranice (Eurostat GISCO, NUTS 2024 a Countries 2024) ·
+    <span data-i18n="srcCz">okresy ČR</span>: © ČÚZK, CC BY 4.0 ·
+    <span data-i18n="srcSk">okresy SR</span>: © <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">přispěvatelé OpenStreetMap</a>, ODbL ·
+    <span data-i18n="srcAtPlHu">okresy AT, PL, HU</span>: <a href="https://www.geoboundaries.org" rel="noopener" target="_blank">geoBoundaries</a> (AT © BEV, CC BY-SA 2.0; PL, HU © přispěvatelé OpenStreetMap, ODbL) ·
+    <span data-i18n="srcPhoto">fotografie</span>: penzion-hotel.cz ·
+    <span data-i18n="srcVideo">video</span>: Oskar Gross, Pexels ·
+    <span data-i18n="srcFont">písmo</span> Figtree, SIL OFL.
+  </p>
+</footer>
+
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script src="jazyk.js"></script>
+<script src="videa.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

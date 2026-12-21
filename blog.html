@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Novinky – EuropeHotels.eu (náhled)</title>
+<meta name="description" content="Novinky katalogu EuropeHotels.eu (náhled, ukázkové články).">
+<meta name="theme-color" content="#333333">
+<link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="nahled-pruh"><span data-i18n="preview">Náhled – ukázková verze, ne finální web</span><span class="nahled-pruh__zdroj"> · <span data-i18n="previewSrc">data z penzion-hotel.cz</span></span></div>
+
+<header class="menu-pruh">
+  <nav class="menu" aria-label="Hlavní navigace">
+    <a href="index.html" data-i18n="navHome">úvod</a>
+    <a href="index.html#mapa-sekce" data-i18n="navMap">mapa ubytování</a>
+    <a href="index.html#o-katalogu" data-i18n="navAbout">o katalogu</a>
+    <a href="index.html#pro-hotely" data-i18n="navHotels">pro hotely</a>
+    <a href="blog.html" class="aktivni" aria-current="page" data-i18n="navBlog">novinky</a>
+  </nav>
+  <div class="jazyk" id="jazyk">
+    <button type="button" class="jazyk__tl" aria-haspopup="menu" aria-expanded="false" aria-controls="jazyk-seznam" aria-label="Jazyk: Čeština">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M1.8 8h12.4M8 1.7c1.8 1.8 2.6 3.9 2.6 6.3S9.8 12.5 8 14.3M8 1.7C6.2 3.5 5.4 5.6 5.4 8s.8 4.5 2.6 6.3"/></svg>
+      <span class="jazyk__kod">CZ</span>
+      <svg class="jazyk__sipka" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 3.5 3 3 3-3"/></svg>
+    </button>
+    <ul class="jazyk__seznam" id="jazyk-seznam" role="menu" hidden></ul>
+  </div>
+</header>
+
+
+<main class="blog" id="blog">
+  <div class="blog__in">
+    <a class="blog__znacka" href="index.html">EUROPEHOTELS.EU</a>
+    <div id="blog-obsah" aria-live="polite"></div>
+    <section class="videa videa--blog" aria-labelledby="videa-nadpis">
+      <h2 id="videa-nadpis" class="blog__podnadpis" data-i18n="videosTitle">Videa</h2>
+      <ul class="videa__seznam" id="videa-seznam"></ul>
+    </section>
+  </div>
+</main>
+
+<footer class="paticka">
+  <div class="paticka__nahled">
+    <b data-i18n="footPreviewTitle">Náhled, ne finální verze</b>
+    <span data-i18n="blogFootText">Články jsou ukázkové. Skutečné novinky bude psát majitel katalogu v administraci, do dalších jazyků se budou překládat automaticky.</span>
+  </div>
+  <div class="paticka__in">
+    <div><p class="paticka__znacka">EUROPEHOTELS.EU</p></div>
+    <nav class="paticka__odkazy" aria-label="Patička">
+      <a href="index.html#mapa-sekce" data-i18n="navMap">mapa ubytování</a>
+      <a href="index.html#pro-hotely" data-i18n="navHotels">pro hotely</a>
+      <a href="https://www.penzion-hotel.cz/cz/kontakt.html" target="_blank" rel="noopener" data-i18n="contact">kontakt</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="jazyk.js"></script>
+<script src="videa.js"></script>
+<script src="blog.js"></script>
+</body>
+</html>

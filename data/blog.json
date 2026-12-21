@@ -1,0 +1,168 @@
+{
+ "_popis": "Novinky EuropeHotels.eu (náhled). Texty jsou ukázkové. Pole preklady.<jazyk>.stav: original = napsal autor, rucne = přeloženo ručně, strojovy = automatický překlad (zatím nepoužito), zkontrolovano = strojový překlad zkontrolovaný člověkem. Postup automatického překladu: README, sekce Úpravy podle Láďi 20. 12. 2026.",
+ "verze": 1,
+ "zdrojovyJazyk": "cs",
+ "jazyky": [
+  "cs",
+  "sk",
+  "en",
+  "de"
+ ],
+ "clanky": [
+  {
+   "slug": "rakousko-polsko-madarsko-na-mape",
+   "datum": "2026-12-20",
+   "ukazka": true,
+   "staty": [
+    "at",
+    "pl",
+    "hu"
+   ],
+   "mapa": "#hu",
+   "preklady": {
+    "cs": {
+     "stav": "original",
+     "titulek": "Rakousko, Polsko a Maďarsko jsou na mapě",
+     "perex": "Mapu jsme rozšířili o tři sousední státy. Proklikáte se až na úroveň okresů, ubytování přidáváme postupně.",
+     "telo": [
+      "Na mapě EuropeHotels.eu jsou nově Rakousko, Polsko a Maďarsko. Každý stát je rozdělený na regiony a ty dál na okresy: v Rakousku 9 spolkových zemí a 94 okresů, v Polsku 16 vojvodství a 380 okresů (powiatů), v Maďarsku 20 žup a 198 okresů včetně budapešťských obvodů.",
+      "Ubytování v těchto státech zatím v katalogu nejsou. Jakmile je majitelé hotelů a penzionů přidají, objeví se rovnou v příslušném okrese, stejně jako je to dnes v Česku a na Slovensku.",
+      "Nad mapou se teď mění i oblasti podle vybraného státu. U Maďarska uvidíte Budapešť a lázeňská města, u Rakouska zimní hory, u Polska Tatry, Krakov a pobřeží Baltu."
+     ]
+    },
+    "sk": {
+     "stav": "rucne",
+     "titulek": "Rakúsko, Poľsko a Maďarsko sú na mape",
+     "perex": "Mapu sme rozšírili o tri susedné krajiny. Preklikáte sa až na úroveň okresov, ubytovanie pridávame postupne.",
+     "telo": [
+      "Na mape EuropeHotels.eu pribudli Rakúsko, Poľsko a Maďarsko. Každá krajina je rozdelená na regióny a tie ďalej na okresy: v Rakúsku 9 spolkových krajín a 94 okresov, v Poľsku 16 vojvodstiev a 380 okresov (powiatov), v Maďarsku 20 žúp a 198 okresov vrátane budapeštianskych obvodov.",
+      "Ubytovanie v týchto krajinách zatiaľ v katalógu nie je. Keď ho majitelia hotelov a penziónov pridajú, objaví sa priamo v príslušnom okrese, rovnako ako dnes na Slovensku a v Česku.",
+      "Nad mapou sa teraz menia aj oblasti podľa vybranej krajiny. Pri Maďarsku uvidíte Budapešť a kúpeľné mestá, pri Rakúsku zimné hory, pri Poľsku Tatry, Krakov a pobrežie Baltu."
+     ]
+    },
+    "en": {
+     "stav": "rucne",
+     "titulek": "Austria, Poland and Hungary are now on the map",
+     "perex": "We have added three neighbouring countries to the map. You can click down to district level; places to stay are being added step by step.",
+     "telo": [
+      "Austria, Poland and Hungary are now on the EuropeHotels.eu map. Each country is divided into regions and those into districts: 9 federal states and 94 districts in Austria, 16 voivodeships and 380 counties (powiaty) in Poland, 20 counties and 198 districts in Hungary, including the districts of Budapest.",
+      "There are no places to stay in these countries in the catalogue yet. As soon as hotel and guesthouse owners add them, they will appear in the right district, just as they do in Czechia and Slovakia today.",
+      "The areas above the map now change with the selected country, too. For Hungary you will see Budapest and the spa towns, for Austria the winter mountains, for Poland the Tatras, Kraków and the Baltic coast."
+     ]
+    },
+    "de": {
+     "stav": "rucne",
+     "titulek": "Österreich, Polen und Ungarn sind auf der Karte",
+     "perex": "Wir haben die Karte um drei Nachbarländer erweitert. Sie klicken sich bis auf Bezirksebene durch, Unterkünfte kommen nach und nach dazu.",
+     "telo": [
+      "Österreich, Polen und Ungarn sind neu auf der Karte von EuropeHotels.eu. Jedes Land ist in Regionen und diese in Bezirke gegliedert: in Österreich 9 Bundesländer und 94 Bezirke, in Polen 16 Woiwodschaften und 380 Kreise (Powiaty), in Ungarn 20 Komitate und 198 Kreise einschließlich der Budapester Bezirke.",
+      "Unterkünfte aus diesen Ländern sind noch nicht im Katalog. Sobald Hotels und Pensionen sie eintragen, erscheinen sie direkt im passenden Bezirk, so wie heute in Tschechien und der Slowakei.",
+      "Auch die Regionen über der Karte wechseln jetzt mit dem gewählten Land. Bei Ungarn sehen Sie Budapest und die Kurorte, bei Österreich die Winterberge, bei Polen die Tatra, Krakau und die Ostseeküste."
+     ]
+    }
+   }
+  },
+  {
+   "slug": "madarsko-lazne-cely-rok",
+   "datum": "2026-12-20",
+   "ukazka": true,
+   "staty": [
+    "hu"
+   ],
+   "mapa": "#hu/HU223",
+   "preklady": {
+    "cs": {
+     "stav": "original",
+     "titulek": "Maďarsko: lázně, které nezavírají ani v zimě",
+     "perex": "Termální voda má v Maďarsku dlouhou tradici. Kam se vydat, když chcete do lázní i v lednu?",
+     "telo": [
+      "Maďarsko patří k zemím s nejvíce termálními prameny v Evropě. Lázně proto nejsou jen letní záležitost, většina velkých lázeňských areálů má otevřeno celý rok.",
+      "Hévíz u Balatonu je známý termálním jezerem, ve kterém se dá koupat i v zimě. Hajdúszoboszló na východě země má jeden z největších lázeňských areálů v zemi. Na západě, kousek od rakouských hranic, leží Bük a Sárvár.",
+      "Budapešť spojuje městský výlet s lázněmi přímo ve městě. Ubytování v těchto místech do katalogu teprve přidáváme, oblasti už si ale můžete prohlédnout na mapě."
+     ]
+    },
+    "sk": {
+     "stav": "rucne",
+     "titulek": "Maďarsko: kúpele, ktoré nezatvárajú ani v zime",
+     "perex": "Termálna voda má v Maďarsku dlhú tradíciu. Kam ísť, keď chcete do kúpeľov aj v januári?",
+     "telo": [
+      "Maďarsko patrí ku krajinám s najväčším počtom termálnych prameňov v Európe. Kúpele preto nie sú len letná záležitosť, väčšina veľkých kúpeľných areálov má otvorené celý rok.",
+      "Hévíz pri Balatone je známy termálnym jazerom, v ktorom sa dá kúpať aj v zime. Hajdúszoboszló na východe krajiny má jeden z najväčších kúpeľných areálov v krajine. Na západe, kúsok od rakúskych hraníc, ležia Bük a Sárvár.",
+      "Budapešť spája mestský výlet s kúpeľmi priamo v meste. Ubytovanie v týchto miestach do katalógu ešte len pridávame, oblasti si však už môžete pozrieť na mape."
+     ]
+    },
+    "en": {
+     "stav": "rucne",
+     "titulek": "Hungary: spas that stay open all winter",
+     "perex": "Thermal water has a long tradition in Hungary. Where to go if you want a spa break in January too?",
+     "telo": [
+      "Hungary is one of the European countries richest in thermal springs. Spas are therefore not just a summer thing; most of the large spa resorts are open all year round.",
+      "Hévíz near Lake Balaton is known for its thermal lake, where you can swim even in winter. Hajdúszoboszló in the east has one of the largest spa complexes in the country. In the west, close to the Austrian border, lie Bük and Sárvár.",
+      "Budapest combines a city break with spas right in the city. We are only starting to add places to stay in these towns, but you can already explore the areas on the map."
+     ]
+    },
+    "de": {
+     "stav": "rucne",
+     "titulek": "Ungarn: Thermen, die auch im Winter geöffnet sind",
+     "perex": "Thermalwasser hat in Ungarn eine lange Tradition. Wohin, wenn Sie auch im Januar in die Therme möchten?",
+     "telo": [
+      "Ungarn gehört zu den Ländern Europas mit den meisten Thermalquellen. Thermen sind deshalb keine reine Sommersache, die meisten großen Thermalbäder haben das ganze Jahr geöffnet.",
+      "Hévíz am Balaton ist für seinen Thermalsee bekannt, in dem man auch im Winter baden kann. Hajdúszoboszló im Osten hat eine der größten Thermalanlagen des Landes. Im Westen, nahe der österreichischen Grenze, liegen Bük und Sárvár.",
+      "Budapest verbindet eine Städtereise mit Thermalbädern mitten in der Stadt. Unterkünfte in diesen Orten tragen wir gerade erst ein, die Regionen können Sie sich aber schon auf der Karte ansehen."
+     ]
+    }
+   }
+  },
+  {
+   "slug": "zima-v-rakousku",
+   "datum": "2026-12-20",
+   "ukazka": true,
+   "staty": [
+    "at"
+   ],
+   "mapa": "#at/AT33",
+   "preklady": {
+    "cs": {
+     "stav": "original",
+     "titulek": "Zima v Rakousku: Tyrolsko, Salcbursko a Štýrsko",
+     "perex": "Rakouské Alpy jsou pro mnoho rodin první volbou na hory. Na mapě je najdete rozdělené až po okresy.",
+     "telo": [
+      "Většina známých lyžařských oblastí Rakouska leží v Tyrolsku a Salcbursku. Zillertal patří k okresu Schwaz, Arlberg a Ischgl k okresu Landeck, Zell am See a Kaprun k okresu Zell am See.",
+      "Ve Štýrsku leží Schladming a Dachstein. Kdo chce zimu spojit s městem, může zamířit do Vídně, kde jsou v prosinci adventní trhy.",
+      "Ubytování v Rakousku do katalogu teprve přidáváme. Karty oblastí nad mapou vás přesto rovnou přiblíží na správný okres."
+     ]
+    },
+    "sk": {
+     "stav": "rucne",
+     "titulek": "Zima v Rakúsku: Tirolsko, Salzbursko a Štajersko",
+     "perex": "Rakúske Alpy sú pre mnoho rodín prvou voľbou na hory. Na mape ich nájdete rozdelené až po okresy.",
+     "telo": [
+      "Väčšina známych lyžiarskych oblastí Rakúska leží v Tirolsku a Salzbursku. Zillertal patrí do okresu Schwaz, Arlberg a Ischgl do okresu Landeck, Zell am See a Kaprun do okresu Zell am See.",
+      "V Štajersku leží Schladming a Dachstein. Kto chce zimu spojiť s mestom, môže zamieriť do Viedne, kde sú v decembri adventné trhy.",
+      "Ubytovanie v Rakúsku do katalógu ešte len pridávame. Karty oblastí nad mapou vás aj tak rovno priblížia na správny okres."
+     ]
+    },
+    "en": {
+     "stav": "rucne",
+     "titulek": "Winter in Austria: Tyrol, Salzburg and Styria",
+     "perex": "The Austrian Alps are the first choice for many families heading to the mountains. On the map you will find them divided down to districts.",
+     "telo": [
+      "Most of Austria's well-known ski areas are in Tyrol and Salzburg. The Zillertal belongs to the Schwaz district, Arlberg and Ischgl to the Landeck district, Zell am See and Kaprun to the Zell am See district.",
+      "Schladming and the Dachstein are in Styria. If you want to combine winter with a city, head to Vienna, where the Christmas markets run in December.",
+      "We are only starting to add places to stay in Austria. The area cards above the map will still zoom you straight to the right district."
+     ]
+    },
+    "de": {
+     "stav": "rucne",
+     "titulek": "Winter in Österreich: Tirol, Salzburg und Steiermark",
+     "perex": "Die österreichischen Alpen sind für viele Familien die erste Wahl für den Bergurlaub. Auf der Karte finden Sie sie bis auf Bezirksebene gegliedert.",
+     "telo": [
+      "Die meisten bekannten Skigebiete Österreichs liegen in Tirol und Salzburg. Das Zillertal gehört zum Bezirk Schwaz, Arlberg und Ischgl zum Bezirk Landeck, Zell am See und Kaprun zum Bezirk Zell am See.",
+      "In der Steiermark liegen Schladming und der Dachstein. Wer den Winter mit einer Stadt verbinden möchte, fährt nach Wien, wo im Dezember die Adventmärkte stattfinden.",
+      "Unterkünfte in Österreich tragen wir gerade erst ein. Die Regionskarten über der Karte führen Sie trotzdem direkt zum richtigen Bezirk."
+     ]
+    }
+   }
+  }
+ ]
+}
