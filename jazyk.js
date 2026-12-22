@@ -7,9 +7,12 @@
     { kod: 'cs', zkratka: 'CZ', nazev: 'Čeština' },
     { kod: 'sk', zkratka: 'SK', nazev: 'Slovenčina' },
     { kod: 'en', zkratka: 'EN', nazev: 'English' },
-    { kod: 'de', zkratka: 'DE', nazev: 'Deutsch' }
+    { kod: 'de', zkratka: 'DE', nazev: 'Deutsch' },
+    { kod: 'pl', zkratka: 'PL', nazev: 'Polski' },
+    { kod: 'hu', zkratka: 'HU', nazev: 'Magyar' },
+    { kod: 'it', zkratka: 'IT', nazev: 'Italiano' }
   ];
-  var POPIS = { cs: 'Jazyk', sk: 'Jazyk', en: 'Language', de: 'Sprache' };
+  var POPIS = { cs: 'Jazyk', sk: 'Jazyk', en: 'Language', de: 'Sprache', pl: 'Język', hu: 'Nyelv', it: 'Lingua' };
 
   function ulozeny(povolene) {
     try { var l = localStorage.getItem('eh-lang'); if (l && povolene.indexOf(l) >= 0) return l; } catch (e) {}

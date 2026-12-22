@@ -19,18 +19,34 @@
     de: { videosTitle: 'Videos', preview: 'Vorschau – Demoversion, nicht die endgültige Website', previewSrc: 'Daten von penzion-hotel.cz', navHome: 'Start', navMap: 'Unterkunftskarte', navAbout: 'über uns', navHotels: 'für Hotels', navBlog: 'News', contact: 'Kontakt',
       footPreviewTitle: 'Vorschau, nicht die endgültige Version', blogFootText: 'Die Artikel sind Beispiele. Echte News schreibt der Katalogbetreiber in der Verwaltung, in weitere Sprachen werden sie automatisch übersetzt.',
       title: 'News', lead: 'Neues bei EuropeHotels.eu: neue Länder, Regionen und Reisetipps.', sample: 'Beispielartikel', read: 'Artikel lesen', back: '‹ Alle News',
-      onMap: 'Auf der Karte zeigen', notTranslated: 'Dieser Artikel ist noch nicht übersetzt, wir zeigen die Originalfassung.', machine: 'Automatisch übersetzt.', notFound: 'Artikel nicht gefunden.', error: 'Die News konnten nicht geladen werden.', author: 'Redaktion EuropeHotels.eu' }
+      onMap: 'Auf der Karte zeigen', notTranslated: 'Dieser Artikel ist noch nicht übersetzt, wir zeigen die Originalfassung.', machine: 'Automatisch übersetzt.', notFound: 'Artikel nicht gefunden.', error: 'Die News konnten nicht geladen werden.', author: 'Redaktion EuropeHotels.eu' },
+    pl: { videosTitle: 'Filmy', preview: 'Podgląd – wersja demonstracyjna, nie ostateczna strona', previewSrc: 'dane z penzion-hotel.cz', navHome: 'start', navMap: 'mapa noclegów', navAbout: 'o katalogu', navHotels: 'dla hoteli', navBlog: 'aktualności', contact: 'kontakt',
+      footPreviewTitle: 'Podgląd, nie wersja ostateczna', blogFootText: 'Artykuły są przykładowe. Prawdziwe aktualności będzie pisał właściciel katalogu w panelu administracyjnym, a na inne języki będą tłumaczone automatycznie.',
+      title: 'Aktualności', lead: 'Co nowego w katalogu EuropeHotels.eu: nowe kraje, regiony i pomysły na podróże.', sample: 'Przykładowy artykuł', read: 'Czytaj artykuł', back: '‹ Wszystkie aktualności',
+      onMap: 'Pokaż na mapie', notTranslated: 'Ten artykuł nie został jeszcze przetłumaczony, wyświetlamy wersję oryginalną.', machine: 'Przetłumaczono automatycznie.', notFound: 'Nie znaleźliśmy tego artykułu.', error: 'Nie udało się wczytać aktualności.', author: 'Redakcja EuropeHotels.eu' },
+    hu: { videosTitle: 'Videók', preview: 'Előnézet – bemutató verzió, nem a végleges oldal', previewSrc: 'adatok: penzion-hotel.cz', navHome: 'kezdőlap', navMap: 'szállástérkép', navAbout: 'a katalógusról', navHotels: 'szállásadóknak', navBlog: 'hírek', contact: 'kapcsolat',
+      footPreviewTitle: 'Előnézet, nem a végleges változat', blogFootText: 'A cikkek mintaként szolgálnak. A valódi híreket a katalógus tulajdonosa írja majd az adminisztrációs felületen, a többi nyelvre pedig automatikusan lefordítjuk őket.',
+      title: 'Hírek', lead: 'Újdonságok az EuropeHotels.eu katalógusban: új országok, régiók és utazási tippek.', sample: 'Mintacikk', read: 'Tovább a cikkre', back: '‹ Összes hír',
+      onMap: 'Megjelenítés a térképen', notTranslated: 'Ezt a cikket még nem fordítottuk le, az eredeti változatot mutatjuk.', machine: 'Automatikus fordítás.', notFound: 'A cikk nem található.', error: 'A híreket nem sikerült betölteni.', author: 'Az EuropeHotels.eu szerkesztősége' },
+    it: { videosTitle: 'Video', preview: 'Anteprima – versione dimostrativa, non il sito definitivo', previewSrc: 'dati da penzion-hotel.cz', navHome: 'home', navMap: 'mappa degli alloggi', navAbout: 'il catalogo', navHotels: 'per gli hotel', navBlog: 'novità', contact: 'contatti',
+      footPreviewTitle: 'Anteprima, non la versione definitiva', blogFootText: 'Gli articoli sono esempi. Le vere novità le scriverà il titolare del catalogo dal pannello di amministrazione e verranno tradotte automaticamente nelle altre lingue.',
+      title: 'Novità', lead: 'Le novità di EuropeHotels.eu: nuovi paesi, nuove zone e idee di viaggio.', sample: 'Articolo di esempio', read: 'Leggi l’articolo', back: '‹ Tutte le novità',
+      onMap: 'Mostra sulla mappa', notTranslated: 'Questo articolo non è ancora stato tradotto, mostriamo la versione originale.', machine: 'Tradotto automaticamente.', notFound: 'Articolo non trovato.', error: 'Impossibile caricare le novità.', author: 'Redazione EuropeHotels.eu' }
   };
   // na ostré doméně europehotels.eu (GitHub Pages, od 22. 12. 2026) jiný text horního pruhu; na pages.dev zůstává „Náhled“
   if (/(^|\.)europehotels\.eu$/.test(location.hostname)) {
     T.cs.preview = 'Web ve výstavbě – ukázková verze'; T.sk.preview = 'Web vo výstavbe – ukážková verzia';
     T.en.preview = 'Website under construction – preview version'; T.de.preview = 'Website im Aufbau – Vorschauversion';
+    T.pl.preview = 'Strona w budowie – wersja demonstracyjna'; T.hu.preview = 'Az oldal fejlesztés alatt – bemutató verzió';
+    T.it.preview = 'Sito in costruzione – versione di anteprima';
   }
   var STATY = {
     cs: { at: 'Rakousko', pl: 'Polsko', hu: 'Maďarsko' }, sk: { at: 'Rakúsko', pl: 'Poľsko', hu: 'Maďarsko' },
-    en: { at: 'Austria', pl: 'Poland', hu: 'Hungary' }, de: { at: 'Österreich', pl: 'Polen', hu: 'Ungarn' }
+    en: { at: 'Austria', pl: 'Poland', hu: 'Hungary' }, de: { at: 'Österreich', pl: 'Polen', hu: 'Ungarn' },
+    pl: { at: 'Austria', pl: 'Polska', hu: 'Węgry' }, hu: { at: 'Ausztria', pl: 'Lengyelország', hu: 'Magyarország' },
+    it: { at: 'Austria', pl: 'Polonia', hu: 'Ungheria' }
   };
-  var LOKALE = { cs: 'cs-CZ', sk: 'sk-SK', en: 'en-GB', de: 'de-DE' };
+  var LOKALE = { cs: 'cs-CZ', sk: 'sk-SK', en: 'en-GB', de: 'de-DE', pl: 'pl-PL', hu: 'hu-HU', it: 'it-IT' };
   var lang = window.EHJazyk ? EHJazyk.ulozeny() : 'cs';
   if (!T[lang]) lang = 'cs';
   var DATA = null;

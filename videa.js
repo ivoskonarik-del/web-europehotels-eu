@@ -8,7 +8,10 @@
     cs: { play: 'Přehrát video', sample: 'Ukázkové video', note: 'Video se načte z YouTube až po kliknutí.', map: 'Zobrazit na mapě', src: 'Zdroj', error: 'Videa se nepodařilo načíst.' },
     sk: { play: 'Prehrať video', sample: 'Ukážkové video', note: 'Video sa načíta z YouTube až po kliknutí.', map: 'Zobraziť na mape', src: 'Zdroj', error: 'Videá sa nepodarilo načítať.' },
     en: { play: 'Play video', sample: 'Sample video', note: 'The video loads from YouTube only after you click.', map: 'Show on map', src: 'Source', error: 'Videos could not be loaded.' },
-    de: { play: 'Video abspielen', sample: 'Beispielvideo', note: 'Das Video wird erst nach dem Klick von YouTube geladen.', map: 'Auf der Karte zeigen', src: 'Quelle', error: 'Videos konnten nicht geladen werden.' }
+    de: { play: 'Video abspielen', sample: 'Beispielvideo', note: 'Das Video wird erst nach dem Klick von YouTube geladen.', map: 'Auf der Karte zeigen', src: 'Quelle', error: 'Videos konnten nicht geladen werden.' },
+    pl: { play: 'Odtwórz film', sample: 'Przykładowy film', note: 'Film załaduje się z YouTube dopiero po kliknięciu.', map: 'Pokaż na mapie', src: 'Źródło', error: 'Nie udało się wczytać filmów.' },
+    hu: { play: 'Videó lejátszása', sample: 'Mintavideó', note: 'A videó csak kattintás után töltődik be a YouTube-ról.', map: 'Megjelenítés a térképen', src: 'Forrás', error: 'A videókat nem sikerült betölteni.' },
+    it: { play: 'Riproduci il video', sample: 'Video di esempio', note: 'Il video si carica da YouTube solo dopo il clic.', map: 'Mostra sulla mappa', src: 'Fonte', error: 'Impossibile caricare i video.' }
   };
   var DATA = null, cekani = null;
   function nacti() {

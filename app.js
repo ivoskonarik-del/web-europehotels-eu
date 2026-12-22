@@ -10,7 +10,10 @@
     cs: { cz: 'Česko', sk: 'Slovensko', pl: 'Polsko', hu: 'Maďarsko', si: 'Slovinsko', hr: 'Chorvatsko', it: 'Itálie', de: 'Německo', at: 'Rakousko' },
     en: { cz: 'Czechia', sk: 'Slovakia', pl: 'Poland', hu: 'Hungary', si: 'Slovenia', hr: 'Croatia', it: 'Italy', de: 'Germany', at: 'Austria' },
     sk: { cz: 'Česko', sk: 'Slovensko', pl: 'Poľsko', hu: 'Maďarsko', si: 'Slovinsko', hr: 'Chorvátsko', it: 'Taliansko', de: 'Nemecko', at: 'Rakúsko' },
-    de: { cz: 'Tschechien', sk: 'Slowakei', pl: 'Polen', hu: 'Ungarn', si: 'Slowenien', hr: 'Kroatien', it: 'Italien', de: 'Deutschland', at: 'Österreich' }
+    de: { cz: 'Tschechien', sk: 'Slowakei', pl: 'Polen', hu: 'Ungarn', si: 'Slowenien', hr: 'Kroatien', it: 'Italien', de: 'Deutschland', at: 'Österreich' },
+    pl: { cz: 'Czechy', sk: 'Słowacja', pl: 'Polska', hu: 'Węgry', si: 'Słowenia', hr: 'Chorwacja', it: 'Włochy', de: 'Niemcy', at: 'Austria' },
+    hu: { cz: 'Csehország', sk: 'Szlovákia', pl: 'Lengyelország', hu: 'Magyarország', si: 'Szlovénia', hr: 'Horvátország', it: 'Olaszország', de: 'Németország', at: 'Ausztria' },
+    it: { cz: 'Cechia', sk: 'Slovacchia', pl: 'Polonia', hu: 'Ungheria', si: 'Slovenia', hr: 'Croazia', it: 'Italia', de: 'Germania', at: 'Austria' }
   };
   // názvy úrovní [regiony, podregiony] podle státu
   var UROVNE = {
@@ -20,7 +23,14 @@
           hu: ['Regióny', 'Župy'], si: ['Regióny', 'Štatistické regióny'], hr: ['Regióny', 'Župy'], it: ['Regióny', 'Provincie'] },
     en: { _: ['Regions', 'Districts'], de: ['Federal states', 'Districts'], it: ['Regions', 'Provinces'], hr: ['Regions', 'Counties'], hu: ['Regions', 'Counties'] },
     de: { _: ['Regionen', 'Bezirke'], de: ['Bundesländer', 'Kreise'], at: ['Bundesländer', 'Bezirke'], cz: ['Regionen (Kraje)', 'Bezirke'], sk: ['Regionen (Kraje)', 'Bezirke'], it: ['Regionen', 'Provinzen'], hr: ['Regionen', 'Gespanschaften'],
-          hu: ['Komitate', 'Kreise (járások)'], pl: ['Woiwodschaften', 'Kreise (powiaty)'] }
+          hu: ['Komitate', 'Kreise (járások)'], pl: ['Woiwodschaften', 'Kreise (powiaty)'] },
+    // 22. 12. 2026: PL, HU, IT
+    pl: { _: ['Regiony', 'Powiaty'], cz: ['Kraje', 'Powiaty'], sk: ['Kraje', 'Powiaty'], pl: ['Województwa', 'Powiaty'], hu: ['Komitaty', 'Powiaty (járások)'],
+          de: ['Kraje związkowe', 'Powiaty'], at: ['Kraje związkowe', 'Powiaty'], it: ['Regiony', 'Prowincje'], hr: ['Regiony', 'Żupanie'], si: ['Regiony', 'Regiony statystyczne'] },
+    hu: { _: ['Régiók', 'Járások'], cz: ['Kerületek (kraje)', 'Járások'], sk: ['Kerületek (kraje)', 'Járások'], pl: ['Vajdaságok', 'Járások (powiatok)'], hu: ['Vármegyék', 'Járások'],
+          de: ['Tartományok', 'Járások'], at: ['Tartományok', 'Járások'], it: ['Régiók', 'Megyék'], hr: ['Régiók', 'Megyék'], si: ['Régiók', 'Statisztikai régiók'] },
+    it: { _: ['Regioni', 'Distretti'], cz: ['Regioni (kraje)', 'Distretti'], sk: ['Regioni (kraje)', 'Distretti'], pl: ['Voivodati', 'Distretti (powiat)'], hu: ['Contee', 'Distretti (járás)'],
+          de: ['Länder', 'Circondari'], at: ['Länder', 'Distretti'], it: ['Regioni', 'Province'], hr: ['Regioni', 'Contee'], si: ['Regioni', 'Regioni statistiche'] }
   };
   // AT, PL, HU (20. 12. 2026): mapa hotová až po okresy, ubytování zatím nejsou -> „nově na mapě“, ne šrafa „připravujeme“
   var HOTOVE = { at: 1, pl: 1, hu: 1 };
@@ -29,21 +39,21 @@
   UROVNE.en.at = ['Federal states', 'Districts']; UROVNE.en.pl = ['Voivodeships', 'Counties (powiaty)']; UROVNE.en.hu = ['Counties', 'Districts (járások)'];
   // názvy regionů podle jazyka (okresy zůstávají v místním jazyce, jak je píší mapy i místní)
   var REGIONY = {
-    AT11: ['Burgenland', 'Burgenland', 'Burgenland', 'Burgenland'], AT12: ['Dolní Rakousy', 'Dolné Rakúsko', 'Lower Austria', 'Niederösterreich'],
-    AT13: ['Vídeň', 'Viedeň', 'Vienna', 'Wien'], AT21: ['Korutany', 'Korutánsko', 'Carinthia', 'Kärnten'], AT22: ['Štýrsko', 'Štajersko', 'Styria', 'Steiermark'],
-    AT31: ['Horní Rakousy', 'Horné Rakúsko', 'Upper Austria', 'Oberösterreich'], AT32: ['Salcbursko', 'Salzbursko', 'Salzburg', 'Salzburg'],
-    AT33: ['Tyrolsko', 'Tirolsko', 'Tyrol', 'Tirol'], AT34: ['Vorarlbersko', 'Vorarlbersko', 'Vorarlberg', 'Vorarlberg'],
-    'PL-DS': ['Dolnoslezské', 'Dolnosliezske', 'Lower Silesia', 'Niederschlesien'], 'PL-KP': ['Kujavsko-pomořské', 'Kujavsko-pomoranské', 'Kuyavia-Pomerania', 'Kujawien-Pommern'],
-    'PL-LB': ['Lubušské', 'Lubušské', 'Lubusz', 'Lebus'], 'PL-LD': ['Lodžské', 'Lodžské', 'Łódź', 'Łódź'], 'PL-LU': ['Lublinské', 'Lublinské', 'Lublin', 'Lublin'],
-    'PL-MA': ['Malopolské', 'Malopoľské', 'Lesser Poland', 'Kleinpolen'], 'PL-MZ': ['Mazovské', 'Mazovské', 'Masovia', 'Masowien'],
-    'PL-OP': ['Opolské', 'Opolské', 'Opole', 'Oppeln'], 'PL-PD': ['Podleské', 'Podlaské', 'Podlaskie', 'Podlachien'], 'PL-PK': ['Podkarpatské', 'Podkarpatské', 'Subcarpathia', 'Karpatenvorland'],
-    'PL-PM': ['Pomořské', 'Pomoranské', 'Pomerania', 'Pommern'], 'PL-SK': ['Svatokřížské', 'Svätokrížske', 'Holy Cross', 'Heiligkreuz'],
-    'PL-SL': ['Slezské', 'Sliezske', 'Silesia', 'Schlesien'], 'PL-WN': ['Varmijsko-mazurské', 'Varmsko-mazurské', 'Warmia-Masuria', 'Ermland-Masuren'],
-    'PL-WP': ['Velkopolské', 'Veľkopoľské', 'Greater Poland', 'Großpolen'], 'PL-ZP': ['Západopomořské', 'Západopomoranské', 'West Pomerania', 'Westpommern'],
-    HU110: ['Budapešť', 'Budapešť', 'Budapest', 'Budapest'],
-    CZ010: ['Hlavní město Praha', 'Hlavné mesto Praha', 'Prague', 'Prag']
+    AT11: ['Burgenland', 'Burgenland', 'Burgenland', 'Burgenland', 'Burgenland', 'Burgenland', 'Burgenland'], AT12: ['Dolní Rakousy', 'Dolné Rakúsko', 'Lower Austria', 'Niederösterreich', 'Dolna Austria', 'Alsó-Ausztria', 'Bassa Austria'],
+    AT13: ['Vídeň', 'Viedeň', 'Vienna', 'Wien', 'Wiedeń', 'Bécs', 'Vienna'], AT21: ['Korutany', 'Korutánsko', 'Carinthia', 'Kärnten', 'Karyntia', 'Karintia', 'Carinzia'], AT22: ['Štýrsko', 'Štajersko', 'Styria', 'Steiermark', 'Styria', 'Stájerország', 'Stiria'],
+    AT31: ['Horní Rakousy', 'Horné Rakúsko', 'Upper Austria', 'Oberösterreich', 'Górna Austria', 'Felső-Ausztria', 'Alta Austria'], AT32: ['Salcbursko', 'Salzbursko', 'Salzburg', 'Salzburg', 'Salzburg', 'Salzburg', 'Salisburghese'],
+    AT33: ['Tyrolsko', 'Tirolsko', 'Tyrol', 'Tirol', 'Tyrol', 'Tirol', 'Tirolo'], AT34: ['Vorarlbersko', 'Vorarlbersko', 'Vorarlberg', 'Vorarlberg', 'Vorarlberg', 'Vorarlberg', 'Vorarlberg'],
+    'PL-DS': ['Dolnoslezské', 'Dolnosliezske', 'Lower Silesia', 'Niederschlesien', 'Dolnośląskie', 'Alsó-Szilézia', 'Bassa Slesia'], 'PL-KP': ['Kujavsko-pomořské', 'Kujavsko-pomoranské', 'Kuyavia-Pomerania', 'Kujawien-Pommern', 'Kujawsko-Pomorskie', 'Kujávia-Pomeránia', 'Cuiavia-Pomerania'],
+    'PL-LB': ['Lubušské', 'Lubušské', 'Lubusz', 'Lebus', 'Lubuskie', 'Lubusz', 'Lubusz'], 'PL-LD': ['Lodžské', 'Lodžské', 'Łódź', 'Łódź', 'Łódzkie', 'Łódź', 'Łódź'], 'PL-LU': ['Lublinské', 'Lublinské', 'Lublin', 'Lublin', 'Lubelskie', 'Lublin', 'Lublino'],
+    'PL-MA': ['Malopolské', 'Malopoľské', 'Lesser Poland', 'Kleinpolen', 'Małopolskie', 'Kis-Lengyelország', 'Piccola Polonia'], 'PL-MZ': ['Mazovské', 'Mazovské', 'Masovia', 'Masowien', 'Mazowieckie', 'Mazóvia', 'Masovia'],
+    'PL-OP': ['Opolské', 'Opolské', 'Opole', 'Oppeln', 'Opolskie', 'Opole', 'Opole'], 'PL-PD': ['Podleské', 'Podlaské', 'Podlaskie', 'Podlachien', 'Podlaskie', 'Podlasie', 'Podlachia'], 'PL-PK': ['Podkarpatské', 'Podkarpatské', 'Subcarpathia', 'Karpatenvorland', 'Podkarpackie', 'Podkarpacie', 'Precarpazia'],
+    'PL-PM': ['Pomořské', 'Pomoranské', 'Pomerania', 'Pommern', 'Pomorskie', 'Pomeránia', 'Pomerania'], 'PL-SK': ['Svatokřížské', 'Svätokrížske', 'Holy Cross', 'Heiligkreuz', 'Świętokrzyskie', 'Szentkereszt', 'Santa Croce'],
+    'PL-SL': ['Slezské', 'Sliezske', 'Silesia', 'Schlesien', 'Śląskie', 'Szilézia', 'Slesia'], 'PL-WN': ['Varmijsko-mazurské', 'Varmsko-mazurské', 'Warmia-Masuria', 'Ermland-Masuren', 'Warmińsko-Mazurskie', 'Varmia-Mazúria', 'Varmia-Masuria'],
+    'PL-WP': ['Velkopolské', 'Veľkopoľské', 'Greater Poland', 'Großpolen', 'Wielkopolskie', 'Nagy-Lengyelország', 'Grande Polonia'], 'PL-ZP': ['Západopomořské', 'Západopomoranské', 'West Pomerania', 'Westpommern', 'Zachodniopomorskie', 'Nyugat-Pomeránia', 'Pomerania Occidentale'],
+    HU110: ['Budapešť', 'Budapešť', 'Budapest', 'Budapest', 'Budapeszt', 'Budapest', 'Budapest'],
+    CZ010: ['Hlavní město Praha', 'Hlavné mesto Praha', 'Prague', 'Prag', 'Praga', 'Prága', 'Praga']
   };
-  var JIDX = { cs: 0, sk: 1, en: 2, de: 3 };
+  var JIDX = { cs: 0, sk: 1, en: 2, de: 3, pl: 4, hu: 5, it: 6 };
   function jmeno(f) {
     var p = f.properties, r = REGIONY[p.id];
     if (p.pseudo) return jmeno(oblastIndex[p.parent]) + ' – ' + t('unassigned');   // „Praha – nezařazeno“
@@ -186,12 +196,106 @@
     tipsAll: 'Gesamtangebot', tipsSoonNote: 'Unterkünfte folgen; jede Karte zeigt die Region auf der Karte.', tipsMapA: 'Auf der Karte zeigen', regions: ['Region', 'Regionen', 'Regionen'], districts: ['Bezirk', 'Bezirke', 'Bezirke']
   });
 
+  // PL, HU, IT (22. 12. 2026): stejné klíče jako cs/en (texty i doplňky z 20.–22. 12.)
+  T.pl = {
+    preview: 'Podgląd – wersja demonstracyjna, nie ostateczna strona', previewSrc: 'dane z penzion-hotel.cz', navHome: 'start', navMap: 'mapa noclegów', navAbout: 'o katalogu', navHotels: 'dla hoteli',
+    heroTitle: 'Znajdź nocleg w całej Europie', heroSub: [' w katalogu, mapa obejmuje ', ' krajów. Rezerwujesz bezpośrednio w obiekcie.'], searchBtn: 'Szukaj', srcPhoto: 'zdjęcia', noPhoto: 'brak zdjęcia', detail: 'Szczegóły',
+    searchLabel: 'Szukaj noclegu', searchPh: 'Miejscowość, miasto lub hotel',
+    europe: 'Europa', states: 'Kraje', back: '‹ Wstecz', results: 'Wyniki wyszukiwania',
+    nStates: '9 krajów', acc: ['nocleg', 'noclegi', 'noclegów'], soon: 'wkrótce', zeroSoon: '0 noclegów, wkrótce',
+    soonNote: 'Katalog dla tego kraju dopiero uzupełniamy. Regiony są gotowe, noclegi wkrótce się pojawią.',
+    allIn: 'Noclegi', all: 'Wszystkie', sort: 'Sortuj', sortStars: 'gwiazdki', sortName: 'nazwa', sortPrice: 'cena', more: 'Pokaż więcej',
+    web: 'Strona i rezerwacja', direct: 'rezerwacja bezpośrednio w obiekcie', from: 'od', night: 'noc', beds: ['łóżko', 'łóżka', 'łóżek'],
+    hint: 'Wybierz kraj na mapie albo wyszukaj hotel, miejscowość lub region.',
+    grpHotel: 'Noclegi', grpPlace: 'Miejscowości', grpArea: 'Regiony turystyczne', grpMap: 'Regiony i powiaty', grpType: 'Rodzaje noclegów', grpState: 'Kraje',
+    noMatch: 'Nic nie znaleziono. Spróbuj innej nazwy miejscowości lub hotelu.', searchAll: 'Szukaj wszędzie:', legendLow: 'mniej', legendHigh: 'więcej noclegów', legendZero: 'na razie 0',
+    notActive: 'jeszcze nie ma w katalogu',
+    aboutTitle: 'Katalog, a nie biuro podróży', aboutText: 'Przy każdym obiekcie jest link prosto do jego strony lub formularza rezerwacji. Płacisz hotelowi, nie nam. Ceny i dostępność zawsze sprawdzaj bezpośrednio w obiekcie.',
+    hotelsTitle: 'Goście rezerwują bezpośrednio u Państwa', hotelsText: 'EuropeHotels.eu to katalog, a nie biuro podróży. Goście wybierają u nas obiekt i przechodzą prosto na Państwa stronę lub do formularza rezerwacji.',
+    tipsTitle: 'Regiony z największą ofertą', tipsSub: 'Regiony turystyczne według liczby noclegów w katalogu', hotelsKicker: 'Dla hoteli i pensjonatów', hotelsBtn: 'Skontaktuj się z nami', contact: 'kontakt', srcVideo: 'wideo',
+    hp1t: 'Opłata roczna', hp1: 'Za wpis płacą Państwo raz w roku. Nie pobieramy prowizji od rezerwacji.', hp2t: 'Link prosto na Państwa stronę', hp2: 'Przy obiekcie jest przycisk prowadzący na Państwa stronę lub do formularza rezerwacji.', hp3t: 'Miesięczne statystyki', hp3: 'Raz w miesiącu zobaczą Państwo, ile osób obejrzało wpis i ile z nich przeszło na Państwa stronę.',
+    footPreview: 'wersja demonstracyjna katalogu, dane o noclegach z penzion-hotel.cz', srcBounds: 'Granice administracyjne', srcCz: 'powiaty Czech i dzielnice Pragi', srcSk: 'powiaty Słowacji', srcFont: 'krój pisma',
+    snapshot: 'stan na', mapTitle: 'Mapa Europy z liczbą noclegów',
+    footPreviewTitle: 'Podgląd, nie wersja ostateczna', footPreviewText: 'Wersja demonstracyjna dla właściciela katalogu. Wygląd, teksty i funkcje będą jeszcze zmieniane. Obiekty pochodzą z katalogu penzion-hotel.cz; ceny i dostępność zawsze sprawdzaj bezpośrednio w obiekcie.',
+    pragueParts: 'Dzielnice', unassigned: 'bez przypisania',
+    videosTitle: 'Filmy', videosSub: 'Filmy z regionów w katalogu. Odtwarzają się dopiero po kliknięciu.', navVideos: 'filmy',
+    otherNote: 'Tego kraju nie ma jeszcze w katalogu. Noclegi przygotowujemy, a mapę możesz już oglądać, przybliżać i przesuwać.', allEurope: 'Cała Europa', zoomHintWheel: 'Przybliżanie: Ctrl + kółko myszy lub przyciski +/−', zoomIn: 'Przybliż', zoomOut: 'Oddal', zoomTouch: 'Dwoma palcami przybliżysz i przesuniesz mapę',
+    srcAtPlHu: 'powiaty AT, PL, HU',
+    navBlog: 'aktualności', lang: 'Język', newOnMap: 'nowość na mapie', soonHere: 'noclegi wkrótce', legendReady: 'nowość na mapie, noclegi wkrótce',
+    readyTitle: 'Wkrótce znajdziesz tu noclegi', readyText: 'Mapa jest gotowa aż do poziomu powiatów: {r} i {s}. Noclegi dodajemy stopniowo.',
+    readyTextR: 'Ten region jest już gotowy na mapie: {s}. Noclegi dodajemy stopniowo.', readyTextS: 'Ten powiat jest już gotowy na mapie. Noclegi dodajemy stopniowo.',
+    tipsTitleC: 'Regiony z największą ofertą', tipsTitleR: 'Popularne regiony', tipsSubC: '{c}: regiony turystyczne według liczby noclegów w katalogu',
+    tipsAll: 'Cała oferta', tipsSoonNote: 'Noclegi dopiero dodajemy, karta pokaże region na mapie.', tipsMapA: 'Pokaż na mapie', regions: ['region', 'regiony', 'regionów'], districts: ['powiat', 'powiaty', 'powiatów']
+  };
+  T.hu = {
+    preview: 'Előnézet – bemutató verzió, nem a végleges oldal', previewSrc: 'adatok: penzion-hotel.cz', navHome: 'kezdőlap', navMap: 'szállástérkép', navAbout: 'a katalógusról', navHotels: 'szállásadóknak',
+    heroTitle: 'Találjon szállást egész Európában', heroSub: [' a katalógusban, a térkép ', ' országot fed le. Közvetlenül a szállásadónál foglalhat.'], searchBtn: 'Keresés', srcPhoto: 'fotók', noPhoto: 'nincs fotó', detail: 'Részletek',
+    searchLabel: 'Szállás keresése', searchPh: 'Település, város vagy szálloda',
+    europe: 'Európa', states: 'Országok', back: '‹ Vissza', results: 'Találatok',
+    nStates: '9 ország', acc: ['szállás', 'szállás', 'szállás'], soon: 'hamarosan', zeroSoon: '0 szállás, hamarosan',
+    soonNote: 'Ennek az országnak a katalógusát még most töltjük fel. A régiók elkészültek, a szállások hamarosan érkeznek.',
+    allIn: 'Szállások', all: 'Összes', sort: 'Rendezés', sortStars: 'csillag', sortName: 'név', sortPrice: 'ár', more: 'Továbbiak',
+    web: 'Weboldal és foglalás', direct: 'foglalás közvetlenül a szállásadónál', from: 'már', night: 'éj', beds: 'férőhely',
+    hint: 'Válasszon országot a térképen, vagy keressen szállodára, településre vagy régióra.',
+    grpHotel: 'Szállások', grpPlace: 'Települések', grpArea: 'Turisztikai régiók', grpMap: 'Régiók és járások', grpType: 'Szállástípusok', grpState: 'Országok',
+    noMatch: 'Nincs találat. Próbáljon másik település- vagy szállodanevet.', searchAll: 'Keresés mindenhol:', legendLow: 'kevesebb', legendHigh: 'több szállás', legendZero: 'még nincs',
+    notActive: 'még nincs a katalógusban',
+    aboutTitle: 'Katalógus, nem utazási iroda', aboutText: 'Minden szállásnál a link egyenesen a szállás saját weboldalára vagy foglalási űrlapjára vezet. A szállodának fizet, nem nekünk. Az árakat és a szabad helyeket mindig a szállásadónál ellenőrizze.',
+    hotelsTitle: 'A vendégek közvetlenül Önnél foglalnak', hotelsText: 'Az EuropeHotels.eu katalógus, nem utazási iroda. A vendégek nálunk választanak, majd egyenesen az Ön weboldalára vagy foglalási űrlapjára lépnek tovább.',
+    tipsTitle: 'A legnagyobb kínálatú régiók', tipsSub: 'Turisztikai régiók a katalógusban szereplő szállások száma szerint', hotelsKicker: 'Szállodáknak és panzióknak', hotelsBtn: 'Kapcsolatfelvétel', contact: 'kapcsolat', srcVideo: 'videó',
+    hp1t: 'Éves díj', hp1: 'A megjelenésért évente egyszer fizet. A foglalások után nem kérünk jutalékot.', hp2t: 'Link egyenesen az Ön weboldalára', hp2: 'A szállás adatlapján egy gomb az Ön weboldalára vagy foglalási űrlapjára visz.', hp3t: 'Havi statisztika', hp3: 'Havonta egyszer láthatja, hányan nézték meg az adatlapját, és közülük hányan léptek tovább a weboldalára.',
+    footPreview: 'a katalógus bemutató verziója, a szállások adatai a penzion-hotel.cz oldalról', srcBounds: 'Közigazgatási határok', srcCz: 'csehországi járások és prágai kerületek', srcSk: 'szlovákiai járások', srcFont: 'betűtípus',
+    snapshot: 'állapot:', mapTitle: 'Európa térképe a szállások számával',
+    footPreviewTitle: 'Előnézet, nem a végleges változat', footPreviewText: 'Bemutató a katalógus tulajdonosának. A megjelenés, a szövegek és a funkciók még változnak. A szállások a penzion-hotel.cz katalógusából származnak; az árakat és a szabad helyeket mindig a szállásadónál ellenőrizze.',
+    pragueParts: 'Kerületek', unassigned: 'besorolás nélkül',
+    videosTitle: 'Videók', videosSub: 'Videók a katalógus régióiból. Csak kattintás után indulnak.', navVideos: 'videók',
+    otherNote: 'Ez az ország még nem szerepel a katalógusban. A szállásokat előkészítjük, a térképet viszont már most böngészheti, nagyíthatja és mozgathatja.', allEurope: 'Egész Európa', zoomHintWheel: 'Nagyítás: Ctrl + egérgörgő vagy a +/− gombok', zoomIn: 'Nagyítás', zoomOut: 'Kicsinyítés', zoomTouch: 'Két ujjal nagyíthat és mozgathat',
+    srcAtPlHu: 'AT, PL, HU járások',
+    navBlog: 'hírek', lang: 'Nyelv', newOnMap: 'új a térképen', soonHere: 'szállások hamarosan', legendReady: 'új a térképen, szállások hamarosan',
+    readyTitle: 'Itt hamarosan szállásokat talál', readyText: 'A térkép járásszintig elkészült: {r} és {s}. A szállásokat folyamatosan töltjük fel.',
+    readyTextR: 'Ez a régió elkészült a térképen: {s}. A szállásokat folyamatosan töltjük fel.', readyTextS: 'Ez a járás már elkészült a térképen. A szállásokat folyamatosan töltjük fel.',
+    tipsTitleC: 'A legnagyobb kínálatú régiók', tipsTitleR: 'Népszerű régiók', tipsSubC: '{c}: turisztikai régiók a katalógusban szereplő szállások száma szerint',
+    tipsAll: 'Teljes kínálat', tipsSoonNote: 'A szállásokat most töltjük fel, a kártya megmutatja a régiót a térképen.', tipsMapA: 'Megjelenítés a térképen', regions: ['régió', 'régió', 'régió'], districts: ['járás', 'járás', 'járás']
+  };
+  T.it = {
+    preview: 'Anteprima – versione dimostrativa, non il sito definitivo', previewSrc: 'dati da penzion-hotel.cz', navHome: 'home', navMap: 'mappa degli alloggi', navAbout: 'il catalogo', navHotels: 'per gli hotel',
+    heroTitle: 'Trova un alloggio in tutta Europa', heroSub: [' nel catalogo, la mappa copre ', ' paesi. Prenoti direttamente con la struttura.'], searchBtn: 'Cerca', srcPhoto: 'foto', noPhoto: 'senza foto', detail: 'Dettagli',
+    searchLabel: 'Cerca un alloggio', searchPh: 'Località, città o hotel',
+    europe: 'Europa', states: 'Paesi', back: '‹ Indietro', results: 'Risultati della ricerca',
+    nStates: '9 paesi', acc: ['struttura', 'strutture', 'strutture'], soon: 'in arrivo', zeroSoon: '0 strutture, in arrivo',
+    soonNote: 'Stiamo ancora completando il catalogo per questo paese. Le regioni sono pronte, gli alloggi arriveranno a breve.',
+    allIn: 'Alloggi', all: 'Tutti', sort: 'Ordina per', sortStars: 'stelle', sortName: 'nome', sortPrice: 'prezzo', more: 'Mostra altri',
+    web: 'Sito e prenotazione', direct: 'prenotazione diretta con la struttura', from: 'da', night: 'notte', beds: ['posto letto', 'posti letto', 'posti letto'],
+    hint: 'Scegli un paese sulla mappa oppure cerca per hotel, località o zona.',
+    grpHotel: 'Alloggi', grpPlace: 'Località', grpArea: 'Zone turistiche', grpMap: 'Regioni e distretti', grpType: 'Tipologie', grpState: 'Paesi',
+    noMatch: 'Nessun risultato. Prova con un’altra località o un altro nome di hotel.', searchAll: 'Cerca ovunque:', legendLow: 'meno', legendHigh: 'più strutture', legendZero: 'ancora nessuna',
+    notActive: 'non ancora nel catalogo',
+    aboutTitle: 'Un catalogo, non un’agenzia di viaggi', aboutText: 'Ogni struttura rimanda direttamente al proprio sito o modulo di prenotazione. Paghi l’hotel, non noi. Verifica sempre prezzi e disponibilità con la struttura.',
+    hotelsTitle: 'Gli ospiti prenotano direttamente da voi', hotelsText: 'EuropeHotels.eu è un catalogo, non un’agenzia di viaggi. Gli ospiti scelgono da noi e proseguono direttamente sul vostro sito o modulo di prenotazione.',
+    tipsTitle: 'Le zone con più offerta', tipsSub: 'Zone turistiche ordinate per numero di strutture nel catalogo', hotelsKicker: 'Per hotel e pensioni', hotelsBtn: 'Contattaci', contact: 'contatti', srcVideo: 'video',
+    hp1t: 'Quota annuale', hp1: 'L’inserimento si paga una volta l’anno. Non prendiamo commissioni sulle prenotazioni.', hp2t: 'Un link diretto al vostro sito', hp2: 'Ogni scheda ha un pulsante che porta al vostro sito o modulo di prenotazione.', hp3t: 'Statistiche mensili', hp3: 'Una volta al mese vedete quante persone hanno guardato la vostra scheda e quante sono passate al vostro sito.',
+    footPreview: 'versione dimostrativa del catalogo, dati sugli alloggi da penzion-hotel.cz', srcBounds: 'Confini amministrativi', srcCz: 'distretti cechi e circoscrizioni di Praga', srcSk: 'distretti slovacchi', srcFont: 'carattere',
+    snapshot: 'aggiornato al', mapTitle: 'Mappa d’Europa con il numero di strutture',
+    footPreviewTitle: 'Anteprima, non la versione definitiva', footPreviewText: 'Una demo per il titolare del catalogo. Grafica, testi e funzioni cambieranno ancora. Le strutture provengono dal catalogo penzion-hotel.cz; verifica sempre prezzi e disponibilità con la struttura.',
+    pragueParts: 'Circoscrizioni', unassigned: 'non assegnate',
+    videosTitle: 'Video', videosSub: 'Video dalle zone del catalogo. Partono solo dopo il clic.', navVideos: 'video',
+    otherNote: 'Questo paese non è ancora nel catalogo. Gli alloggi sono in arrivo; intanto puoi esplorare la mappa, ingrandirla e spostarla.', allEurope: 'Tutta l’Europa', zoomHintWheel: 'Zoom: Ctrl + rotellina oppure i pulsanti +/−', zoomIn: 'Ingrandisci', zoomOut: 'Riduci', zoomTouch: 'Usa due dita per ingrandire e spostare la mappa',
+    srcAtPlHu: 'distretti AT, PL, HU',
+    navBlog: 'novità', lang: 'Lingua', newOnMap: 'novità sulla mappa', soonHere: 'alloggi in arrivo', legendReady: 'novità sulla mappa, alloggi in arrivo',
+    readyTitle: 'Presto qui troverai alloggi', readyText: 'La mappa è completa fino ai distretti: {r} e {s}. Aggiungiamo gli alloggi un po’ alla volta.',
+    readyTextR: 'Questa regione è completa sulla mappa: {s}. Aggiungiamo gli alloggi un po’ alla volta.', readyTextS: 'Questo distretto è già pronto sulla mappa. Aggiungiamo gli alloggi un po’ alla volta.',
+    tipsTitleC: 'Le zone con più offerta', tipsTitleR: 'Zone più amate', tipsSubC: '{c}: zone turistiche per numero di strutture nel catalogo',
+    tipsAll: 'Tutta l’offerta', tipsSoonNote: 'Stiamo aggiungendo gli alloggi; ogni scheda mostra la zona sulla mappa.', tipsMapA: 'Mostra sulla mappa', regions: ['regione', 'regioni', 'regioni'], districts: ['distretto', 'distretti', 'distretti']
+  };
+
   // na ostré doméně europehotels.eu (GitHub Pages, od 22. 12. 2026) jiný text horního pruhu; na pages.dev zůstává „Náhled“
   if (/(^|\.)europehotels\.eu$/.test(location.hostname)) {
     T.cs.preview = 'Web ve výstavbě – ukázková verze'; T.sk.preview = 'Web vo výstavbe – ukážková verzia';
     T.en.preview = 'Website under construction – preview version'; T.de.preview = 'Website im Aufbau – Vorschauversion';
+    T.pl.preview = 'Strona w budowie – wersja demonstracyjna'; T.hu.preview = 'Az oldal fejlesztés alatt – bemutató verzió';
+    T.it.preview = 'Sito in costruzione – versione di anteprima';
   }
-  // typy ubytování (ze zdroje česky) – překlad pro EN/DE
+  // typy ubytování (ze zdroje česky) – překlad pro SK/EN/DE/PL/HU/IT
   var TYPY = {
     en: { 'Hotel': 'Hotel', 'Penzion': 'Guesthouse', 'Lázeňský hotel': 'Spa hotel', 'Apartmány': 'Apartments', 'Horský hotel': 'Mountain hotel', 'Chata': 'Cottage', 'Horská chata': 'Mountain hut',
           'Lázeňské sanatorium': 'Spa sanatorium', 'Villa': 'Villa', 'Wellness hotel': 'Wellness hotel', 'Zámek': 'Château', 'Hotel Garni': 'Hotel garni', 'Ubytování v soukromí': 'Private rooms',
@@ -204,10 +308,22 @@
     de: { 'Hotel': 'Hotel', 'Penzion': 'Pension', 'Lázeňský hotel': 'Kurhotel', 'Apartmány': 'Apartments', 'Horský hotel': 'Berghotel', 'Chata': 'Hütte', 'Horská chata': 'Berghütte',
           'Lázeňské sanatorium': 'Kursanatorium', 'Villa': 'Villa', 'Wellness hotel': 'Wellnesshotel', 'Zámek': 'Schloss', 'Hotel Garni': 'Hotel garni', 'Ubytování v soukromí': 'Privatzimmer',
           'Apartmánový dům': 'Apartmenthaus', 'Vinařský penzion': 'Winzerpension', 'Ubytovna': 'Einfache Unterkunft', 'Hostel': 'Hostel', 'Botel': 'Botel', 'Kemp': 'Campingplatz',
-          'Rekreační středisko': 'Ferienanlage', 'Bungalov': 'Bungalow', 'Studentská kolej': 'Studentenwohnheim', 'Vinařství': 'Weingut', 'Srub': 'Blockhütte' }
+          'Rekreační středisko': 'Ferienanlage', 'Bungalov': 'Bungalow', 'Studentská kolej': 'Studentenwohnheim', 'Vinařství': 'Weingut', 'Srub': 'Blockhütte' },
+    pl: { 'Hotel': 'Hotel', 'Penzion': 'Pensjonat', 'Lázeňský hotel': 'Hotel uzdrowiskowy', 'Apartmány': 'Apartamenty', 'Horský hotel': 'Hotel górski', 'Chata': 'Domek', 'Horská chata': 'Schronisko górskie',
+          'Lázeňské sanatorium': 'Sanatorium uzdrowiskowe', 'Villa': 'Willa', 'Wellness hotel': 'Hotel wellness', 'Zámek': 'Zamek', 'Hotel Garni': 'Hotel garni', 'Ubytování v soukromí': 'Kwatery prywatne',
+          'Apartmánový dům': 'Dom apartamentowy', 'Vinařský penzion': 'Pensjonat przy winnicy', 'Ubytovna': 'Tanie noclegi', 'Hostel': 'Hostel', 'Botel': 'Botel', 'Kemp': 'Kemping',
+          'Rekreační středisko': 'Ośrodek wypoczynkowy', 'Bungalov': 'Bungalow', 'Studentská kolej': 'Dom studencki', 'Vinařství': 'Winnica', 'Srub': 'Dom z bali' },
+    hu: { 'Hotel': 'Szálloda', 'Penzion': 'Panzió', 'Lázeňský hotel': 'Gyógyszálló', 'Apartmány': 'Apartmanok', 'Horský hotel': 'Hegyi szálloda', 'Chata': 'Nyaraló', 'Horská chata': 'Menedékház',
+          'Lázeňské sanatorium': 'Gyógyszanatórium', 'Villa': 'Villa', 'Wellness hotel': 'Wellnessszálloda', 'Zámek': 'Kastélyszálló', 'Hotel Garni': 'Garniszálló', 'Ubytování v soukromí': 'Magánszállás',
+          'Apartmánový dům': 'Apartmanház', 'Vinařský penzion': 'Borászati panzió', 'Ubytovna': 'Turistaszálló', 'Hostel': 'Hostel', 'Botel': 'Hajószálló', 'Kemp': 'Kemping',
+          'Rekreační středisko': 'Üdülőközpont', 'Bungalov': 'Bungaló', 'Studentská kolej': 'Kollégium', 'Vinařství': 'Borászat', 'Srub': 'Gerendaház' },
+    it: { 'Hotel': 'Hotel', 'Penzion': 'Pensione', 'Lázeňský hotel': 'Hotel termale', 'Apartmány': 'Appartamenti', 'Horský hotel': 'Hotel di montagna', 'Chata': 'Casa vacanze', 'Horská chata': 'Rifugio',
+          'Lázeňské sanatorium': 'Sanatorio termale', 'Villa': 'Villa', 'Wellness hotel': 'Hotel benessere', 'Zámek': 'Castello', 'Hotel Garni': 'Hotel garni', 'Ubytování v soukromí': 'Camere private',
+          'Apartmánový dům': 'Residence', 'Vinařský penzion': 'Pensione in cantina', 'Ubytovna': 'Alloggio economico', 'Hostel': 'Ostello', 'Botel': 'Hotel galleggiante', 'Kemp': 'Campeggio',
+          'Rekreační středisko': 'Villaggio turistico', 'Bungalov': 'Bungalow', 'Studentská kolej': 'Residenza universitaria', 'Vinařství': 'Cantina', 'Srub': 'Chalet in legno' }
   };
 
-  var LOKALE = { cs: 'cs-CZ', sk: 'sk-SK', en: 'en-GB', de: 'de-DE' };
+  var LOKALE = { cs: 'cs-CZ', sk: 'sk-SK', en: 'en-GB', de: 'de-DE', pl: 'pl-PL', hu: 'hu-HU', it: 'it-IT' };
   var lang = 'cs';
   try { var ul = localStorage.getItem('eh-lang'); if (ul && T[ul]) lang = ul; } catch (e) {}
   function t(k) { return T[lang][k] || T.cs[k] || k; }
@@ -215,12 +331,15 @@
   function urovne(c) { var u = UROVNE[lang]; return u[c] || u._ || UROVNE.cs[c]; }
   function typ(x) { return (TYPY[lang] && TYPY[lang][x]) || x || ''; }
   var nf = function (n) { return new Intl.NumberFormat(LOKALE[lang]).format(n).replace(/ /g, ' '); };
-  function pocet(n) {
-    var a = t('acc');
-    if (lang === 'sk') return nf(n) + ' ' + (n === 1 ? a[0] : n >= 2 && n <= 4 ? a[1] : a[2]);
-    if (lang === 'cs') return nf(n) + ' ' + a[0];
-    return nf(n) + ' ' + (n === 1 ? a[0] : a[1]);
+  // tvar slova podle čísla: [1, 2–4, 5+]; PL 22–24 jako 2–4, 12–14 jako 5+; HU vždy jednotné číslo
+  function tvar(n, a) {
+    if (typeof a === 'string') return a;
+    if (lang === 'hu' || n === 1) return a[0];
+    if (lang === 'cs' || lang === 'sk') return n >= 2 && n <= 4 ? a[1] : a[2];
+    if (lang === 'pl') { var d = n % 10, st = n % 100; return d >= 2 && d <= 4 && (st < 12 || st > 14) ? a[1] : a[2]; }
+    return a[a.length - 1];
   }
+  function pocet(n) { return nf(n) + ' ' + tvar(n, t('acc')); }
   function norm(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s*-\s*/g, '-').trim(); }
 
   // ---------- Data ----------
@@ -947,7 +1066,7 @@
     if (h.t && h.t > 0 && h.t <= 5) { var s = el('span', 'hv', '★'.repeat(h.t)); s.setAttribute('aria-label', h.t + ' ★'); telo.appendChild(s); }
     var okres = h.s && oblastIndex[h.s] && !h._nz ? oblastIndex[h.s].properties.name : '';
     telo.appendChild(el('div', 'misto', [h.m, (okres && norm(okres) !== norm(h.m) ? okres : null)].filter(Boolean).join(', ')));
-    var meta = [typ(h.typ), h.h, h.kap ? nf(h.kap) + ' ' + t('beds') : null].filter(Boolean).join(' · ');
+    var meta = [typ(h.typ), h.h, h.kap ? nf(h.kap) + ' ' + tvar(h.kap, t('beds')) : null].filter(Boolean).join(' · ');
     telo.appendChild(el('div', 'meta', meta));
     li.appendChild(telo);
 
@@ -1096,44 +1215,44 @@
 
   // ---------- Oblasti nad mapou: podle vybraného státu ----------
   // CZ, SK: skutečné počty z katalogu (číslo = počet výsledků po kliknutí). AT, PL, HU: ubytování zatím nejsou, proto
-  // vybrané oblasti s tématem (bez čísel), karta přiblíží mapu na region / okres. Pořadí jazyků: cs, sk, en, de.
+  // vybrané oblasti s tématem (bez čísel), karta přiblíží mapu na region / okres. Pořadí jazyků: cs, sk, en, de, pl, hu, it.
   var TIPY_ZEME = {
     hu: {
-      sub: ['Budapešť a lázně, které jsou otevřené celý rok.', 'Budapešť a kúpele, ktoré sú otvorené celý rok.', 'Budapest and spas that are open all year round.', 'Budapest und Thermen, die das ganze Jahr geöffnet sind.'],
+      sub: ['Budapešť a lázně, které jsou otevřené celý rok.', 'Budapešť a kúpele, ktoré sú otvorené celý rok.', 'Budapest and spas that are open all year round.', 'Budapest und Thermen, die das ganze Jahr geöffnet sind.', 'Budapeszt i całoroczne kąpieliska termalne.', 'Budapest és az egész évben nyitva tartó gyógyfürdők.', 'Budapest e terme aperte tutto l’anno.'],
       karty: [
-        { r: 'HU110', n: ['Budapešť', 'Budapešť', 'Budapest', 'Budapest'], t: ['Město a termální lázně', 'Mesto a termálne kúpele', 'City and thermal baths', 'Stadt und Thermalbäder'] },
-        { r: 'HU223', s: 'Keszthely', n: ['Hévíz a Keszthely', 'Hévíz a Keszthely', 'Hévíz and Keszthely', 'Hévíz und Keszthely'], t: ['Lázně celý rok', 'Kúpele celý rok', 'Spas all year round', 'Thermen das ganze Jahr'] },
-        { r: 'HU321', s: 'Hajdúszoboszló', n: ['Hajdúszoboszló', 'Hajdúszoboszló', 'Hajdúszoboszló', 'Hajdúszoboszló'], t: ['Lázně celý rok', 'Kúpele celý rok', 'Spas all year round', 'Thermen das ganze Jahr'] },
-        { r: 'HU222', n: ['Bük a Sárvár', 'Bük a Sárvár', 'Bük and Sárvár', 'Bük und Sárvár'], t: ['Lázně celý rok', 'Kúpele celý rok', 'Spas all year round', 'Thermen das ganze Jahr'] },
-        { r: 'HU213', s: 'Balatonfüred', n: ['Balaton – Balatonfüred', 'Balaton – Balatonfüred', 'Lake Balaton – Balatonfüred', 'Balaton – Balatonfüred'], t: ['Jezero a vinice', 'Jazero a vinice', 'Lake and vineyards', 'See und Weinberge'] },
-        { r: 'HU312', s: 'Eger', n: ['Eger a Egerszalók', 'Eger a Egerszalók', 'Eger and Egerszalók', 'Eger und Egerszalók'], t: ['Termály a víno', 'Termály a víno', 'Thermal spas and wine', 'Thermen und Wein'] }
+        { r: 'HU110', n: ['Budapešť', 'Budapešť', 'Budapest', 'Budapest', 'Budapeszt', 'Budapest', 'Budapest'], t: ['Město a termální lázně', 'Mesto a termálne kúpele', 'City and thermal baths', 'Stadt und Thermalbäder', 'Miasto i łaźnie termalne', 'Város és gyógyfürdők', 'Città e bagni termali'] },
+        { r: 'HU223', s: 'Keszthely', n: ['Hévíz a Keszthely', 'Hévíz a Keszthely', 'Hévíz and Keszthely', 'Hévíz und Keszthely', 'Hévíz i Keszthely', 'Hévíz és Keszthely', 'Hévíz e Keszthely'], t: ['Lázně celý rok', 'Kúpele celý rok', 'Spas all year round', 'Thermen das ganze Jahr', 'Termy przez cały rok', 'Fürdők egész évben', 'Terme tutto l’anno'] },
+        { r: 'HU321', s: 'Hajdúszoboszló', n: ['Hajdúszoboszló', 'Hajdúszoboszló', 'Hajdúszoboszló', 'Hajdúszoboszló', 'Hajdúszoboszló', 'Hajdúszoboszló', 'Hajdúszoboszló'], t: ['Lázně celý rok', 'Kúpele celý rok', 'Spas all year round', 'Thermen das ganze Jahr', 'Termy przez cały rok', 'Fürdők egész évben', 'Terme tutto l’anno'] },
+        { r: 'HU222', n: ['Bük a Sárvár', 'Bük a Sárvár', 'Bük and Sárvár', 'Bük und Sárvár', 'Bük i Sárvár', 'Bük és Sárvár', 'Bük e Sárvár'], t: ['Lázně celý rok', 'Kúpele celý rok', 'Spas all year round', 'Thermen das ganze Jahr', 'Termy przez cały rok', 'Fürdők egész évben', 'Terme tutto l’anno'] },
+        { r: 'HU213', s: 'Balatonfüred', n: ['Balaton – Balatonfüred', 'Balaton – Balatonfüred', 'Lake Balaton – Balatonfüred', 'Balaton – Balatonfüred', 'Balaton – Balatonfüred', 'Balaton – Balatonfüred', 'Lago Balaton – Balatonfüred'], t: ['Jezero a vinice', 'Jazero a vinice', 'Lake and vineyards', 'See und Weinberge', 'Jezioro i winnice', 'Tó és szőlőhegyek', 'Lago e vigneti'] },
+        { r: 'HU312', s: 'Eger', n: ['Eger a Egerszalók', 'Eger a Egerszalók', 'Eger and Egerszalók', 'Eger und Egerszalók', 'Eger i Egerszalók', 'Eger és Egerszalók', 'Eger ed Egerszalók'], t: ['Termály a víno', 'Termály a víno', 'Thermal spas and wine', 'Thermen und Wein', 'Termy i wino', 'Termálvíz és bor', 'Terme e vino'] }
       ]
     },
     at: {
-      sub: ['Zimní hory: Tyrolsko, Salcbursko a Štýrsko.', 'Zimné hory: Tirolsko, Salzbursko a Štajersko.', 'Winter mountains: Tyrol, Salzburg and Styria.', 'Winterberge: Tirol, Salzburg und Steiermark.'],
+      sub: ['Zimní hory: Tyrolsko, Salcbursko a Štýrsko.', 'Zimné hory: Tirolsko, Salzbursko a Štajersko.', 'Winter mountains: Tyrol, Salzburg and Styria.', 'Winterberge: Tirol, Salzburg und Steiermark.', 'Zimowe góry: Tyrol, Salzburg i Styria.', 'Téli hegyek: Tirol, Salzburg és Stájerország.', 'Montagne d’inverno: Tirolo, Salisburghese e Stiria.'],
       karty: [
-        { r: 'AT33', s: 'Schwaz', n: ['Zillertal', 'Zillertal', 'Zillertal', 'Zillertal'], t: ['Zimní hory', 'Zimné hory', 'Winter mountains', 'Winterberge'] },
-        { r: 'AT33', s: 'Landeck', n: ['Arlberg a Ischgl', 'Arlberg a Ischgl', 'Arlberg and Ischgl', 'Arlberg und Ischgl'], t: ['Lyžování', 'Lyžovanie', 'Skiing', 'Skifahren'] },
-        { r: 'AT32', s: 'Sankt Johann im Pongau', n: ['Pongau, Ski amadé', 'Pongau, Ski amadé', 'Pongau, Ski amadé', 'Pongau, Ski amadé'], t: ['Lyžování', 'Lyžovanie', 'Skiing', 'Skifahren'] },
-        { r: 'AT32', s: 'Zell am See', n: ['Zell am See a Kaprun', 'Zell am See a Kaprun', 'Zell am See and Kaprun', 'Zell am See und Kaprun'], t: ['Ledovec a jezero', 'Ľadovec a jazero', 'Glacier and lake', 'Gletscher und See'] },
-        { r: 'AT22', s: 'Liezen', n: ['Schladming a Dachstein', 'Schladming a Dachstein', 'Schladming and Dachstein', 'Schladming und Dachstein'], t: ['Zimní hory', 'Zimné hory', 'Winter mountains', 'Winterberge'] },
-        { r: 'AT13', n: ['Vídeň', 'Viedeň', 'Vienna', 'Wien'], t: ['Město a kultura', 'Mesto a kultúra', 'City and culture', 'Stadt und Kultur'] }
+        { r: 'AT33', s: 'Schwaz', n: ['Zillertal', 'Zillertal', 'Zillertal', 'Zillertal', 'Zillertal', 'Zillertal', 'Zillertal'], t: ['Zimní hory', 'Zimné hory', 'Winter mountains', 'Winterberge', 'Zimowe góry', 'Téli hegyek', 'Montagne d’inverno'] },
+        { r: 'AT33', s: 'Landeck', n: ['Arlberg a Ischgl', 'Arlberg a Ischgl', 'Arlberg and Ischgl', 'Arlberg und Ischgl', 'Arlberg i Ischgl', 'Arlberg és Ischgl', 'Arlberg e Ischgl'], t: ['Lyžování', 'Lyžovanie', 'Skiing', 'Skifahren', 'Narty', 'Síelés', 'Sci'] },
+        { r: 'AT32', s: 'Sankt Johann im Pongau', n: ['Pongau, Ski amadé', 'Pongau, Ski amadé', 'Pongau, Ski amadé', 'Pongau, Ski amadé', 'Pongau, Ski amadé', 'Pongau, Ski amadé', 'Pongau, Ski amadé'], t: ['Lyžování', 'Lyžovanie', 'Skiing', 'Skifahren', 'Narty', 'Síelés', 'Sci'] },
+        { r: 'AT32', s: 'Zell am See', n: ['Zell am See a Kaprun', 'Zell am See a Kaprun', 'Zell am See and Kaprun', 'Zell am See und Kaprun', 'Zell am See i Kaprun', 'Zell am See és Kaprun', 'Zell am See e Kaprun'], t: ['Ledovec a jezero', 'Ľadovec a jazero', 'Glacier and lake', 'Gletscher und See', 'Lodowiec i jezioro', 'Gleccser és tó', 'Ghiacciaio e lago'] },
+        { r: 'AT22', s: 'Liezen', n: ['Schladming a Dachstein', 'Schladming a Dachstein', 'Schladming and Dachstein', 'Schladming und Dachstein', 'Schladming i Dachstein', 'Schladming és Dachstein', 'Schladming e Dachstein'], t: ['Zimní hory', 'Zimné hory', 'Winter mountains', 'Winterberge', 'Zimowe góry', 'Téli hegyek', 'Montagne d’inverno'] },
+        { r: 'AT13', n: ['Vídeň', 'Viedeň', 'Vienna', 'Wien', 'Wiedeń', 'Bécs', 'Vienna'], t: ['Město a kultura', 'Mesto a kultúra', 'City and culture', 'Stadt und Kultur', 'Miasto i kultura', 'Város és kultúra', 'Città e cultura'] }
       ]
     },
     pl: {
-      sub: ['Tatry, Krakov a pobřeží Baltu.', 'Tatry, Krakov a pobrežie Baltu.', 'The Tatras, Kraków and the Baltic coast.', 'Die Tatra, Krakau und die Ostseeküste.'],
+      sub: ['Tatry, Krakov a pobřeží Baltu.', 'Tatry, Krakov a pobrežie Baltu.', 'The Tatras, Kraków and the Baltic coast.', 'Die Tatra, Krakau und die Ostseeküste.', 'Tatry, Kraków i wybrzeże Bałtyku.', 'A Tátra, Krakkó és a Balti-tenger partja.', 'I Tatra, Cracovia e la costa baltica.'],
       karty: [
-        { r: 'PL-MA', s: 'powiat tatrzański', n: ['Zakopane a Tatry', 'Zakopané a Tatry', 'Zakopane and the Tatras', 'Zakopane und die Tatra'], t: ['Hory celý rok', 'Hory celý rok', 'Mountains all year', 'Berge das ganze Jahr'] },
-        { r: 'PL-MA', s: 'Kraków', n: ['Krakov', 'Krakov', 'Kraków', 'Krakau'], t: ['Historické město', 'Historické mesto', 'Historic city', 'Historische Stadt'] },
-        { r: 'PL-PM', s: 'Gdańsk', n: ['Gdaňsk a Sopoty', 'Gdansk a Sopoty', 'Gdańsk and Sopot', 'Danzig und Zoppot'], t: ['Baltské moře', 'Baltské more', 'Baltic Sea', 'Ostsee'] },
-        { r: 'PL-WN', s: 'powiat giżycki', n: ['Mazurská jezera', 'Mazurské jazerá', 'Masurian Lakes', 'Masurische Seen'], t: ['Jezera', 'Jazerá', 'Lakes', 'Seen'] },
-        { r: 'PL-DS', s: 'powiat jeleniogórski', n: ['Karpacz a Krkonoše', 'Karpacz a Krkonoše', 'Karpacz and the Giant Mts.', 'Karpacz und Riesengebirge'], t: ['Hory', 'Hory', 'Mountains', 'Berge'] },
-        { r: 'PL-DS', s: 'Wrocław', n: ['Vratislav', 'Vroclav', 'Wrocław', 'Breslau'], t: ['Historické město', 'Historické mesto', 'Historic city', 'Historische Stadt'] }
+        { r: 'PL-MA', s: 'powiat tatrzański', n: ['Zakopane a Tatry', 'Zakopané a Tatry', 'Zakopane and the Tatras', 'Zakopane und die Tatra', 'Zakopane i Tatry', 'Zakopane és a Tátra', 'Zakopane e i Tatra'], t: ['Hory celý rok', 'Hory celý rok', 'Mountains all year', 'Berge das ganze Jahr', 'Góry przez cały rok', 'Hegyek egész évben', 'Montagna tutto l’anno'] },
+        { r: 'PL-MA', s: 'Kraków', n: ['Krakov', 'Krakov', 'Kraków', 'Krakau', 'Kraków', 'Krakkó', 'Cracovia'], t: ['Historické město', 'Historické mesto', 'Historic city', 'Historische Stadt', 'Zabytkowe miasto', 'Történelmi város', 'Città storica'] },
+        { r: 'PL-PM', s: 'Gdańsk', n: ['Gdaňsk a Sopoty', 'Gdansk a Sopoty', 'Gdańsk and Sopot', 'Danzig und Zoppot', 'Gdańsk i Sopot', 'Gdańsk és Sopot', 'Danzica e Sopot'], t: ['Baltské moře', 'Baltské more', 'Baltic Sea', 'Ostsee', 'Morze Bałtyckie', 'Balti-tenger', 'Mar Baltico'] },
+        { r: 'PL-WN', s: 'powiat giżycki', n: ['Mazurská jezera', 'Mazurské jazerá', 'Masurian Lakes', 'Masurische Seen', 'Mazury', 'Mazúri-tóvidék', 'Laghi Masuri'], t: ['Jezera', 'Jazerá', 'Lakes', 'Seen', 'Jeziora', 'Tavak', 'Laghi'] },
+        { r: 'PL-DS', s: 'powiat jeleniogórski', n: ['Karpacz a Krkonoše', 'Karpacz a Krkonoše', 'Karpacz and the Giant Mts.', 'Karpacz und Riesengebirge', 'Karpacz i Karkonosze', 'Karpacz és az Óriás-hegység', 'Karpacz e i Monti dei Giganti'], t: ['Hory', 'Hory', 'Mountains', 'Berge', 'Góry', 'Hegyek', 'Montagna'] },
+        { r: 'PL-DS', s: 'Wrocław', n: ['Vratislav', 'Vroclav', 'Wrocław', 'Breslau', 'Wrocław', 'Wrocław', 'Breslavia'], t: ['Historické město', 'Historické mesto', 'Historic city', 'Historische Stadt', 'Zabytkowe miasto', 'Történelmi város', 'Città storica'] }
       ]
     }
   };
   function jl(arr) { return arr[JIDX[lang]]; }
-  function mnoz(n, key) { var a = t(key); return n === 1 ? a[0] : (lang === 'cs' || lang === 'sk') && n >= 2 && n <= 4 ? a[1] : a[a.length - 1]; }
+  function mnoz(n, key) { return tvar(n, t(key)); }
   function najdiOkres(c, r, nazev) {
     var x = GEO.staty[c].sub.filter(function (f) { return f.properties.parent === r && f.properties.name === nazev; })[0];
     return x ? x.properties.id : null;

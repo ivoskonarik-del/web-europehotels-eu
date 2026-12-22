@@ -6,7 +6,10 @@
   "cs",
   "sk",
   "en",
-  "de"
+  "de",
+  "pl",
+  "hu",
+  "it"
  ],
  "clanky": [
   {
@@ -59,6 +62,36 @@
       "Unterkünfte aus diesen Ländern sind noch nicht im Katalog. Sobald Hotels und Pensionen sie eintragen, erscheinen sie direkt im passenden Bezirk, so wie heute in Tschechien und der Slowakei.",
       "Auch die Regionen über der Karte wechseln jetzt mit dem gewählten Land. Bei Ungarn sehen Sie Budapest und die Kurorte, bei Österreich die Winterberge, bei Polen die Tatra, Krakau und die Ostseeküste."
      ]
+    },
+    "pl": {
+     "stav": "rucne",
+     "titulek": "Austria, Polska i Węgry są już na mapie",
+     "perex": "Dodaliśmy do mapy trzy sąsiednie kraje. Można w nich przejść aż do poziomu powiatów, a noclegi dodajemy stopniowo.",
+     "telo": [
+      "Na mapie EuropeHotels.eu pojawiły się Austria, Polska i Węgry. Każdy kraj jest podzielony na regiony, a te dalej na powiaty: w Austrii to 9 krajów związkowych i 94 powiaty, w Polsce 16 województw i 380 powiatów, na Węgrzech 20 komitatów i 198 powiatów (járások) razem z dzielnicami Budapesztu.",
+      "Noclegów w tych krajach nie ma jeszcze w katalogu. Gdy tylko właściciele hoteli i pensjonatów je dodadzą, pojawią się od razu we właściwym powiecie – tak jak dziś w Czechach i na Słowacji.",
+      "Regiony nad mapą zmieniają się teraz także w zależności od wybranego kraju. Przy Węgrzech zobaczysz Budapeszt i miejscowości uzdrowiskowe, przy Austrii zimowe góry, a przy Polsce Tatry, Kraków i wybrzeże Bałtyku."
+     ]
+    },
+    "hu": {
+     "stav": "rucne",
+     "titulek": "Ausztria, Lengyelország és Magyarország felkerült a térképre",
+     "perex": "Három szomszédos országgal bővítettük a térképet. Egészen járásszintig kattinthat bennük, a szállásokat folyamatosan töltjük fel.",
+     "telo": [
+      "Az EuropeHotels.eu térképén mostantól Ausztria, Lengyelország és Magyarország is megtalálható. Minden ország régiókra, azok pedig járásokra tagolódnak: Ausztriában 9 tartomány és 94 járás, Lengyelországban 16 vajdaság és 380 járás (powiat), Magyarországon 19 vármegye és a főváros, összesen 175 járás és 23 budapesti kerület.",
+      "Ezekből az országokból még nincsenek szállások a katalógusban. Amint a szállodák és panziók tulajdonosai felveszik őket, rögtön a megfelelő járásban jelennek meg, ahogyan ma Csehországban és Szlovákiában.",
+      "A térkép feletti régiók mostantól a kiválasztott országhoz igazodnak. Magyarországnál Budapestet és a fürdővárosokat, Ausztriánál a téli hegyeket, Lengyelországnál a Tátrát, Krakkót és a Balti-tenger partját látja."
+     ]
+    },
+    "it": {
+     "stav": "rucne",
+     "titulek": "Austria, Polonia e Ungheria sono sulla mappa",
+     "perex": "Abbiamo aggiunto alla mappa tre paesi vicini. Si può scendere fino al livello dei distretti; gli alloggi arrivano un po’ alla volta.",
+     "telo": [
+      "Sulla mappa di EuropeHotels.eu ora ci sono anche Austria, Polonia e Ungheria. Ogni paese è suddiviso in regioni e queste a loro volta in distretti: in Austria 9 Länder e 94 distretti, in Polonia 16 voivodati e 380 distretti (powiat), in Ungheria 20 contee e 198 distretti, comprese le circoscrizioni di Budapest.",
+      "Per ora il catalogo non contiene alloggi in questi paesi. Non appena i titolari di hotel e pensioni li inseriranno, compariranno direttamente nel distretto giusto, come succede già oggi in Cechia e in Slovacchia.",
+      "Anche le zone sopra la mappa ora cambiano in base al paese scelto. Per l’Ungheria vedrai Budapest e le città termali, per l’Austria le montagne d’inverno, per la Polonia i Tatra, Cracovia e la costa baltica."
+     ]
     }
    }
   },
@@ -110,6 +143,36 @@
       "Hévíz am Balaton ist für seinen Thermalsee bekannt, in dem man auch im Winter baden kann. Hajdúszoboszló im Osten hat eine der größten Thermalanlagen des Landes. Im Westen, nahe der österreichischen Grenze, liegen Bük und Sárvár.",
       "Budapest verbindet eine Städtereise mit Thermalbädern mitten in der Stadt. Unterkünfte in diesen Orten tragen wir gerade erst ein, die Regionen können Sie sich aber schon auf der Karte ansehen."
      ]
+    },
+    "pl": {
+     "stav": "rucne",
+     "titulek": "Węgry: termy, które nie zamykają się nawet zimą",
+     "perex": "Wody termalne mają na Węgrzech długą tradycję. Dokąd pojechać, jeśli marzą Ci się termy także w styczniu?",
+     "telo": [
+      "Węgry należą do krajów o największej liczbie źródeł termalnych w Europie. Termy nie są więc wyłącznie letnią atrakcją – większość dużych kompleksów kąpielowych działa przez cały rok.",
+      "Hévíz nad Balatonem słynie z jeziora termalnego, w którym można się kąpać nawet zimą. Hajdúszoboszló na wschodzie kraju ma jeden z największych kompleksów uzdrowiskowych na Węgrzech. Na zachodzie, niedaleko granicy z Austrią, leżą Bük i Sárvár.",
+      "Budapeszt łączy zwiedzanie miasta z kąpielami termalnymi w samym centrum. Noclegi w tych miejscowościach dopiero dodajemy do katalogu, ale regiony możesz już obejrzeć na mapie."
+     ]
+    },
+    "hu": {
+     "stav": "rucne",
+     "titulek": "Magyarország: fürdők, amelyek télen sem zárnak be",
+     "perex": "A termálvíznek Magyarországon nagy hagyománya van. Hová érdemes menni, ha januárban is fürdőzne?",
+     "telo": [
+      "Magyarország Európa termálforrásokban leggazdagabb országai közé tartozik. A fürdőzés ezért nem csak nyári program: a nagy fürdőkomplexumok többsége egész évben nyitva tart.",
+      "A Balaton közelében fekvő Hévíz termáltaváról híres, amelyben télen is lehet fürdeni. A keleti Hajdúszoboszlón az ország egyik legnagyobb fürdőkomplexuma található. Nyugaton, az osztrák határ közelében fekszik Bük és Sárvár.",
+      "Budapesten a városnézés és a fürdőzés könnyen összeköthető, hiszen a gyógyfürdők a város szívében vannak. Az itteni szállásokat még csak most töltjük fel a katalógusba, a régiókat azonban már most megnézheti a térképen."
+     ]
+    },
+    "it": {
+     "stav": "rucne",
+     "titulek": "Ungheria: le terme che non chiudono nemmeno d’inverno",
+     "perex": "In Ungheria l’acqua termale ha una lunga tradizione. Dove andare se si vuole passare qualche giorno alle terme anche a gennaio?",
+     "telo": [
+      "L’Ungheria è tra i paesi europei più ricchi di sorgenti termali. Le terme non sono quindi solo una meta estiva: la maggior parte dei grandi complessi termali è aperta tutto l’anno.",
+      "Hévíz, vicino al lago Balaton, è famosa per il suo lago termale, dove si può fare il bagno anche d’inverno. Hajdúszoboszló, nell’est del paese, ha uno dei complessi termali più grandi d’Ungheria. A ovest, non lontano dal confine austriaco, si trovano Bük e Sárvár.",
+      "Budapest unisce la visita della città alle terme nel cuore della capitale. Stiamo appena iniziando ad aggiungere gli alloggi in queste località, ma puoi già esplorare le zone sulla mappa."
+     ]
     }
    }
   },
@@ -160,6 +223,36 @@
       "Die meisten bekannten Skigebiete Österreichs liegen in Tirol und Salzburg. Das Zillertal gehört zum Bezirk Schwaz, Arlberg und Ischgl zum Bezirk Landeck, Zell am See und Kaprun zum Bezirk Zell am See.",
       "In der Steiermark liegen Schladming und der Dachstein. Wer den Winter mit einer Stadt verbinden möchte, fährt nach Wien, wo im Dezember die Adventmärkte stattfinden.",
       "Unterkünfte in Österreich tragen wir gerade erst ein. Die Regionskarten über der Karte führen Sie trotzdem direkt zum richtigen Bezirk."
+     ]
+    },
+    "pl": {
+     "stav": "rucne",
+     "titulek": "Zima w Austrii: Tyrol, Salzburg i Styria",
+     "perex": "Austriackie Alpy to dla wielu rodzin pierwszy wybór na wyjazd w góry. Na mapie znajdziesz je podzielone aż do poziomu powiatów.",
+     "telo": [
+      "Większość znanych ośrodków narciarskich Austrii leży w Tyrolu i w kraju związkowym Salzburg. Zillertal należy do powiatu Schwaz, Arlberg i Ischgl do powiatu Landeck, a Zell am See i Kaprun do powiatu Zell am See.",
+      "W Styrii leżą Schladming i Dachstein. Kto chce połączyć zimowy wyjazd ze zwiedzaniem miasta, może wybrać się do Wiednia, gdzie w grudniu działają jarmarki bożonarodzeniowe.",
+      "Noclegi w Austrii dopiero dodajemy do katalogu. Karty regionów nad mapą i tak przeniosą Cię od razu do właściwego powiatu."
+     ]
+    },
+    "hu": {
+     "stav": "rucne",
+     "titulek": "Tél Ausztriában: Tirol, Salzburg és Stájerország",
+     "perex": "Sok család számára az osztrák Alpok az első választás, ha a hegyekbe indul. A térképen egészen járásszintig felosztva találja meg őket.",
+     "telo": [
+      "Ausztria ismert síterepeinek többsége Tirolban és Salzburg tartományban van. A Zillertal a schwazi járáshoz, az Arlberg és Ischgl a landecki járáshoz, Zell am See és Kaprun pedig a Zell am See-i járáshoz tartozik.",
+      "Stájerországban található Schladming és a Dachstein. Aki a telet városnézéssel kötné össze, induljon Bécsbe, ahol decemberben adventi vásárok várják.",
+      "Az ausztriai szállásokat még csak most töltjük fel a katalógusba. A térkép feletti régiókártyák ennek ellenére egyenesen a megfelelő járásra nagyítanak."
+     ]
+    },
+    "it": {
+     "stav": "rucne",
+     "titulek": "Inverno in Austria: Tirolo, Salisburghese e Stiria",
+     "perex": "Le Alpi austriache sono la prima scelta di molte famiglie per la montagna. Sulla mappa le trovi suddivise fino ai distretti.",
+     "telo": [
+      "La maggior parte dei comprensori sciistici più noti dell’Austria si trova in Tirolo e nel Salisburghese. La Zillertal fa parte del distretto di Schwaz, l’Arlberg e Ischgl di quello di Landeck, Zell am See e Kaprun del distretto di Zell am See.",
+      "In Stiria si trovano Schladming e il Dachstein. Chi vuole unire la montagna d’inverno a una città può andare a Vienna, dove a dicembre ci sono i mercatini di Natale.",
+      "Stiamo appena iniziando ad aggiungere gli alloggi in Austria. Le schede delle zone sopra la mappa ti portano comunque direttamente al distretto giusto."
      ]
     }
    }

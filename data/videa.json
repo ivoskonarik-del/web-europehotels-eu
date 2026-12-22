@@ -1,18 +1,18 @@
 {
- "_popis": "Videa EuropeHotels.eu (náhled). Položka: id, typ (youtube | mp4), youtube = 11 znaků ID videa, nebo mp4 = cesta k vlastnímu souboru ve web/video/ (+ volitelně poster), ukazka (true = ukázka v náhledu), stat, mapa (hash mapy, např. #at/AT33), hotel (id ubytování, volitelné), zdroj {nazev, url}, titulek a popis po jazycích (cs, sk, en, de). Postup přidání: README, sekce Úpravy 21. 12.",
+ "_popis": "Videa EuropeHotels.eu (náhled). Položka: id, typ (youtube | mp4), youtube = 11 znaků ID videa, nebo mp4 = cesta k vlastnímu souboru ve web/video/ (+ volitelně poster), ukazka (true = ukázka v náhledu), stat, mapa (hash mapy, např. #at/AT33), hotel (id ubytování, volitelné), zdroj {nazev, url}, titulek a popis po jazycích (cs, sk, en, de, pl, hu, it). Postup přidání: README, sekce Úpravy 21. 12.",
  "verze": 1,
  "videa": [
   {
    "id": "madarsko-lazne", "typ": "youtube", "youtube": "37eOWm2prUQ", "ukazka": true, "stat": "hu", "mapa": "#hu",
    "zdroj": {"nazev": "Visit Hungary (oficiální kanál)", "url": "https://www.youtube.com/watch?v=37eOWm2prUQ"},
-   "titulek": {"cs": "Lázně v Maďarsku", "sk": "Kúpele v Maďarsku", "en": "Spas in Hungary", "de": "Thermen in Ungarn"},
-   "popis": {"cs": "Video maďarské turistické centrály o termálních lázních.", "sk": "Video maďarskej turistickej centrály o termálnych kúpeľoch.", "en": "A video by the Hungarian tourism board about thermal spas.", "de": "Ein Video der ungarischen Tourismuszentrale über Thermalbäder."}
+   "titulek": {"cs": "Lázně v Maďarsku", "sk": "Kúpele v Maďarsku", "en": "Spas in Hungary", "de": "Thermen in Ungarn", "pl": "Uzdrowiska na Węgrzech", "hu": "Gyógyfürdők Magyarországon", "it": "Le terme in Ungheria"},
+   "popis": {"cs": "Video maďarské turistické centrály o termálních lázních.", "sk": "Video maďarskej turistickej centrály o termálnych kúpeľoch.", "en": "A video by the Hungarian tourism board about thermal spas.", "de": "Ein Video der ungarischen Tourismuszentrale über Thermalbäder.", "pl": "Film węgierskiej organizacji turystycznej o kąpieliskach termalnych.", "hu": "A Magyar Turisztikai Ügynökség videója a gyógyfürdőkről.", "it": "Un video dell’ente del turismo ungherese sulle terme."}
   },
   {
    "id": "rakousko-lyzovani", "typ": "youtube", "youtube": "3CEdOS35nYo", "ukazka": true, "stat": "at", "mapa": "#at/AT33",
    "zdroj": {"nazev": "Holidays in Austria (Österreich Werbung)", "url": "https://www.youtube.com/watch?v=3CEdOS35nYo"},
-   "titulek": {"cs": "Lyžování v Rakousku", "sk": "Lyžovanie v Rakúsku", "en": "Skiing in Austria", "de": "Skifahren in Österreich"},
-   "popis": {"cs": "Video rakouské turistické centrály o zimě na horách.", "sk": "Video rakúskej turistickej centrály o zime na horách.", "en": "A video by the Austrian tourism board about winter in the mountains.", "de": "Ein Video der Österreich Werbung über den Winter in den Bergen."}
+   "titulek": {"cs": "Lyžování v Rakousku", "sk": "Lyžovanie v Rakúsku", "en": "Skiing in Austria", "de": "Skifahren in Österreich", "pl": "Narty w Austrii", "hu": "Síelés Ausztriában", "it": "Sciare in Austria"},
+   "popis": {"cs": "Video rakouské turistické centrály o zimě na horách.", "sk": "Video rakúskej turistickej centrály o zime na horách.", "en": "A video by the Austrian tourism board about winter in the mountains.", "de": "Ein Video der Österreich Werbung über den Winter in den Bergen.", "pl": "Film austriackiej organizacji turystycznej o zimie w górach.", "hu": "Az osztrák turisztikai hivatal videója a téli hegyekről.", "it": "Un video dell’ente del turismo austriaco sull’inverno in montagna."}
   }
  ]
 }
