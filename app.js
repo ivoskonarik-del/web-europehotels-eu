@@ -40,10 +40,15 @@
     'PL-PM': ['Pomořské', 'Pomoranské', 'Pomerania', 'Pommern'], 'PL-SK': ['Svatokřížské', 'Svätokrížske', 'Holy Cross', 'Heiligkreuz'],
     'PL-SL': ['Slezské', 'Sliezske', 'Silesia', 'Schlesien'], 'PL-WN': ['Varmijsko-mazurské', 'Varmsko-mazurské', 'Warmia-Masuria', 'Ermland-Masuren'],
     'PL-WP': ['Velkopolské', 'Veľkopoľské', 'Greater Poland', 'Großpolen'], 'PL-ZP': ['Západopomořské', 'Západopomoranské', 'West Pomerania', 'Westpommern'],
-    HU110: ['Budapešť', 'Budapešť', 'Budapest', 'Budapest']
+    HU110: ['Budapešť', 'Budapešť', 'Budapest', 'Budapest'],
+    CZ010: ['Hlavní město Praha', 'Hlavné mesto Praha', 'Prague', 'Prag']
   };
   var JIDX = { cs: 0, sk: 1, en: 2, de: 3 };
-  function jmeno(f) { var p = f.properties, r = REGIONY[p.id]; return r ? r[JIDX[lang]] : p.name; }
+  function jmeno(f) {
+    var p = f.properties, r = REGIONY[p.id];
+    if (p.pseudo) return jmeno(oblastIndex[p.parent]) + ' – ' + t('unassigned');   // „Praha – nezařazeno“
+    return r ? r[JIDX[lang]] : p.name;
+  }
 
   var T = {
     cs: {
@@ -133,6 +138,8 @@
   };
   // doplňky 20. 12. 2026: jazykový výběr, novinky, AT/PL/HU („nově na mapě“), oblasti podle státu
   Object.assign(T.cs, {
+    pragueParts: 'Městské obvody', srcCz: 'okresy ČR a obvody Prahy',
+    unassigned: 'nezařazeno',
     videosTitle: 'Videa', videosSub: 'Videa z oblastí v katalogu. Přehrají se až po kliknutí.', navVideos: 'videa',
     otherNote: 'Tento stát zatím v katalogu není. Ubytování v něm připravujeme, mapu si můžete prohlédnout, přiblížit a posunout.', allEurope: 'Celá Evropa', zoomHintWheel: 'Přiblížení: Ctrl + kolečko, nebo tlačítka +/−', zoomIn: 'Přiblížit', zoomOut: 'Oddálit', zoomTouch: 'Dvěma prsty přiblížíte a posunete',
     srcAtPlHu: 'okresy AT, PL, HU',
@@ -143,6 +150,8 @@
     tipsAll: 'Celá nabídka', tipsSoonNote: 'Ubytování zatím přidáváme, karta ukáže oblast na mapě.', tipsMapA: 'Zobrazit na mapě', regions: ['region', 'regiony', 'regionů'], districts: ['okres', 'okresy', 'okresů']
   });
   Object.assign(T.sk, {
+    pragueParts: 'Mestské obvody', srcCz: 'okresy ČR a obvody Prahy',
+    unassigned: 'nezaradené',
     videosTitle: 'Videá', videosSub: 'Videá z oblastí v katalógu. Prehrajú sa až po kliknutí.', navVideos: 'videá',
     otherNote: 'Táto krajina zatiaľ v katalógu nie je. Ubytovanie v nej pripravujeme, mapu si môžete pozrieť, priblížiť a posunúť.', allEurope: 'Celá Európa', zoomHintWheel: 'Priblíženie: Ctrl + koliesko alebo tlačidlá +/−', zoomIn: 'Priblížiť', zoomOut: 'Oddialiť', zoomTouch: 'Dvoma prstami priblížite a posuniete',
     srcAtPlHu: 'okresy AT, PL, HU',
@@ -153,6 +162,8 @@
     tipsAll: 'Celá ponuka', tipsSoonNote: 'Ubytovanie zatiaľ pridávame, karta ukáže oblasť na mape.', tipsMapA: 'Zobraziť na mape', regions: ['región', 'regióny', 'regiónov'], districts: ['okres', 'okresy', 'okresov']
   });
   Object.assign(T.en, {
+    pragueParts: 'City districts', srcCz: 'Czech districts and Prague city districts',
+    unassigned: 'unassigned',
     videosTitle: 'Videos', videosSub: 'Videos from areas in the catalogue. They play only after you click.', navVideos: 'videos',
     otherNote: 'This country is not in the catalogue yet. Places to stay are coming; you can already explore, zoom and pan the map.', allEurope: 'All of Europe', zoomHintWheel: 'Zoom: Ctrl + scroll, or the +/− buttons', zoomIn: 'Zoom in', zoomOut: 'Zoom out', zoomTouch: 'Use two fingers to zoom and move',
     srcAtPlHu: 'districts AT, PL, HU',
@@ -163,6 +174,8 @@
     tipsAll: 'All listings', tipsSoonNote: 'Listings are on their way; each card shows the area on the map.', tipsMapA: 'Show on map', regions: ['region', 'regions', 'regions'], districts: ['district', 'districts', 'districts']
   });
   Object.assign(T.de, {
+    pragueParts: 'Stadtbezirke', srcCz: 'Bezirke CZ und Prager Stadtbezirke',
+    unassigned: 'nicht zugeordnet',
     videosTitle: 'Videos', videosSub: 'Videos aus den Regionen im Katalog. Sie laden erst nach dem Klick.', navVideos: 'Videos',
     otherNote: 'Dieses Land ist noch nicht im Katalog. Unterkünfte sind in Vorbereitung; die Karte können Sie schon ansehen, zoomen und verschieben.', allEurope: 'Ganz Europa', zoomHintWheel: 'Zoomen: Strg + Mausrad oder die Tasten +/−', zoomIn: 'Vergrößern', zoomOut: 'Verkleinern', zoomTouch: 'Mit zwei Fingern zoomen und verschieben',
     srcAtPlHu: 'Bezirke AT, PL, HU',
@@ -293,6 +306,14 @@
     EUROPA.features.forEach(function (f) { zemeIndex[f.properties.id] = f; });
     return Promise.all(STATY.map(nactiStat));
   }).then(function () {
+    // ubytování s krajem, ale bez okresu/obvodu (Praha: adresa mimo obvody 1–10) -> pseudo-okres „<kraj> – nezařazeno“ bez tvaru,
+    // aby součet v panelu seděl s výsledky a nic se nedomýšlelo
+    HOTELY.forEach(function (h) {
+      if (!h.r || h.s || !oblastIndex[h.r]) return;
+      var id = h.r + '-NZ', reg = oblastIndex[h.r];
+      if (!oblastIndex[id]) oblastIndex[id] = { type: 'Feature', geometry: null, properties: { id: id, name: id, parent: h.r, zeme: reg.properties.zeme, uroven: 2, pseudo: true } };
+      h.s = id; h._nz = 1; (podleOkresu[id] = podleOkresu[id] || []).push(h);
+    });
     nastavJazyk(lang, true);
     priprav();
     rychleOdkazy(); tipy(); video();
@@ -739,7 +760,7 @@
     else {
       if (state.r) kroky.push({ txt: jmeno(oblastIndex[state.r]), st: { c: state.c, r: state.r } });
       if (state.s && state.s !== state.r && !(GEO.staty[state.c].sub.filter(function (f) { return f.properties.parent === state.r; }).length === 1))
-        kroky.push({ txt: oblastIndex[state.s].properties.name, st: { c: state.c, r: state.r, s: state.s } });
+        kroky.push({ txt: jmeno(oblastIndex[state.s]), st: { c: state.c, r: state.r, s: state.s } });
     }
     kroky.forEach(function (kr, i) {
       var li = document.createElement('li');
@@ -816,7 +837,7 @@
       nadpis = '„' + state.q + '“';
       souhrn = t('results') + ' · ' + pocet(hotely.length) + (state.c ? ' · ' + stat(state.c) : '');
     } else if (state.s) {
-      nadpis = oblastIndex[state.s].properties.name;
+      nadpis = jmeno(oblastIndex[state.s]);
       souhrn = pocet(hotely.length) + ' · ' + jmeno(oblastIndex[state.r]);
     } else if (state.r) {
       nadpis = jmeno(oblastIndex[state.r]);
@@ -836,9 +857,12 @@
     // seznam podoblastí jako druhá cesta (hlavně pro mobil)
     if (!state.q && !state.s && state.c) {
       var sada = oblastiProMapu();
-      var lvl = urovne(state.c)[state.r ? 1 : 0];
+      var lvl = state.r === 'CZ010' ? t('pragueParts') : urovne(state.c)[state.r ? 1 : 0];
       var pol = sada.list.map(function (f) { return { nazev: jmeno(f), n: pripraveny ? null : (pocty[f.properties.id] || 0), akce: function () { klikOblast(f); } }; })
         .sort(function (a, b) { return ((b.n || 0) - (a.n || 0)) || a.nazev.localeCompare(b.nazev, LOKALE[lang]); });
+      // nezařazená ubytování kraje jako poslední položka (bez tvaru na mapě)
+      var nz = state.r && oblastIndex[state.r + '-NZ'];
+      if (nz && !pripraveny) pol.push({ nazev: jmeno(nz), n: (podleOkresu[nz.properties.id] || []).length, akce: function () { jdi({ c: state.c, r: state.r, s: nz.properties.id }); } });
       if (pol.length > 1) p.appendChild(seznamOblasti(lvl, pol, pol.length > 8));
     }
     if (!hotely.length) return;
@@ -921,7 +945,7 @@
     if (u) { var a = el('a', null, h.n); a.href = u; a.target = '_blank'; a.rel = 'noopener'; h3.appendChild(a); } else h3.textContent = h.n;
     telo.appendChild(h3);
     if (h.t && h.t > 0 && h.t <= 5) { var s = el('span', 'hv', '★'.repeat(h.t)); s.setAttribute('aria-label', h.t + ' ★'); telo.appendChild(s); }
-    var okres = h.s && oblastIndex[h.s] ? oblastIndex[h.s].properties.name : '';
+    var okres = h.s && oblastIndex[h.s] && !h._nz ? oblastIndex[h.s].properties.name : '';
     telo.appendChild(el('div', 'misto', [h.m, (okres && norm(okres) !== norm(h.m) ? okres : null)].filter(Boolean).join(', ')));
     var meta = [typ(h.typ), h.h, h.kap ? nf(h.kap) + ' ' + t('beds') : null].filter(Boolean).join(' · ');
     telo.appendChild(el('div', 'meta', meta));
@@ -946,7 +970,7 @@
     var q = norm(state.q);
     if (!q) return true;
     var slova = q.split(/\s+/);
-    var text = h._n + ' ' + h._m + ' ' + h._h + ' ' + h._t + ' ' + norm(h.s && oblastIndex[h.s] ? oblastIndex[h.s].properties.name : '') + ' ' + norm(h.r && oblastIndex[h.r] ? oblastIndex[h.r].properties.name : '');
+    var text = h._n + ' ' + h._m + ' ' + h._h + ' ' + h._t + ' ' + norm(h.s && !h._nz && oblastIndex[h.s] ? oblastIndex[h.s].properties.name : '') + ' ' + norm(h.r && oblastIndex[h.r] ? oblastIndex[h.r].properties.name : '');
     return slova.every(function (w) { return text.indexOf(w) >= 0; });
   }
 
@@ -965,7 +989,7 @@
     var mapa = [];
     Object.keys(oblastIndex).forEach(function (id) {
       var f = oblastIndex[id], p = f.properties, s = Math.max(skore(norm(p.name), q), skore(norm(jmeno(f)), q));
-      if (s < 2) return;
+      if (s < 2 || p.pseudo) return;
       if (p.uroven === 2 && GEO.staty[p.zeme].sub.filter(function (x) { return x.properties.parent === p.parent; }).length === 1) return;
       var n = p.uroven === 1 ? (podleRegionu[id] || []).length : (podleOkresu[id] || []).length;
       mapa.push({ g: 'grpMap', txt: jmeno(f), info: stat(p.zeme) + ' · ' + (n ? nf(n) : hotovy(p.zeme) ? t('soonHere') : t('soon')), sk: s + (n ? 1 : 0) + n / 1e4, akce: function () { klikOblast(f); } });
