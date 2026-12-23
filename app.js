@@ -400,8 +400,20 @@
     return { type: 'Feature', properties: { id: '_ram' }, geometry: { type: 'MultiPoint', coordinates: b } };
   })();
   var _dn = {};
+  // 23. 12. (Láďa): Holandsko, Rusko a Velká Británie mají na mapě Evropy popisek vždy; vlastní názvy (cs, sk, en, de, pl, hu, it),
+  // prohlížeč by dal „Nizozemsko“ a „Spojené království“
+  var NAZVY_OSTATNI = {
+    NL: ['Holandsko', 'Holandsko', 'Netherlands', 'Niederlande', 'Holandia', 'Hollandia', 'Paesi Bassi'],
+    UK: ['Velká Británie', 'Veľká Británia', 'United Kingdom', 'Großbritannien', 'Wielka Brytania', 'Egyesült Királyság', 'Regno Unito'],
+    RU: ['Rusko', 'Rusko', 'Russia', 'Russland', 'Rosja', 'Oroszország', 'Russia']
+  };
+  // [lon, lat] kde má popisek nejradši být (hledá se nejbližší volné místo ve viditelné části státu)
+  var DULEZITE = { NL: [5.6, 52.3], UK: [-1.7, 52.7], RU: [40, 55.5] };
+  // když se název do státu nevejde: místo v moři, odkud vede krátká čára
+  var DULEZITE_VEN = { NL: [3.4, 53.5] };
   function nazevZeme(d) {
     var c = kodZeme(d); if (c) return stat(c);
+    if (NAZVY_OSTATNI[d.properties.id]) return NAZVY_OSTATNI[d.properties.id][JIDX[lang]];
     var id = d.properties.id, iso = { EL: 'GR', UK: 'GB' }[id] || id;
     try { _dn[lang] = _dn[lang] || new Intl.DisplayNames([LOKALE[lang]], { type: 'region' }); return _dn[lang].of(iso) || d.properties.name; }
     catch (e) { return d.properties.name; }
@@ -692,16 +704,17 @@
     var kk = kCil, maly = W < 600, fs = (maly ? 11 : 13) / kk;
     function ostatni(f) { return !state.c && !kodZeme(f); }
     function povinny(f) { return !state.c && !!kodZeme(f); }
+    function dulezity(f) { return !state.c && !!DULEZITE[f.properties.id]; }
     var data = features.filter(function (f) {
       if (state.q && pocty && !pocty[f.properties.id]) return false;
-      if (povinny(f)) return true;
+      if (povinny(f) || dulezity(f)) return true;
       var b = cesta.bounds(f); var w = (b[1][0] - b[0][0]) * kk, h = (b[1][1] - b[0][1]) * kk;
       var nazev = f.properties.nazevPopisku || jmeno(f);
       return w > Math.min(nazev.length * (maly ? 5.6 : 6.6), 130) && h > (ostatni(f) ? 16 : 22);
     });
-    var plochy = data.map(function (f) { return { f: f, a: d3.geoArea(f), p: povinny(f) ? 2 : ostatni(f) ? 0 : 1 }; })
-      // státy katalogu od nejmenšího (mají nejmíň místa), ostatní od největšího
-      .sort(function (a, b) { return (b.p - a.p) || (a.p === 2 ? a.a - b.a : b.a - a.a); });
+    var plochy = data.map(function (f) { return { f: f, a: d3.geoArea(f), p: povinny(f) ? 2 : dulezity(f) ? 1.5 : ostatni(f) ? 0 : 1 }; })
+      // státy katalogu a Holandsko, Británie, Rusko od nejmenšího (mají nejmíň místa), ostatní od největšího
+      .sort(function (a, b) { return (b.p - a.p) || (a.p >= 1.5 ? a.a - b.a : b.a - a.a); });
     var umistene = [], ok = [];
     var katalog = data.filter(povinny);
     function kdeJe(pt) { var ll = projekce.invert(pt); if (!ll) return null; for (var i = 0; i < katalog.length; i++) if (d3.geoContains(katalog[i], ll)) return katalog[i]; return null; }
@@ -709,8 +722,63 @@
     var tCil = bezAnimace ? aktTransform : (cilTransform || aktTransform);
     function mimoObraz(r) { return tCil.applyX(r[0]) < 2 || tCil.applyX(r[2]) > W - 2 || tCil.applyY(r[1]) < 2 || tCil.applyY(r[3]) > H - 2; }
     function koliduje(r) { return umistene.some(function (u) { return r[0] < u[2] && r[2] > u[0] && r[1] < u[3] && r[3] > u[1]; }); }
+    var vychozi = !state.c && tCil.k < 1.01;
+    // 23. 12.: Holandsko, Velká Británie, Rusko: nejbližší volné místo k DULEZITE ve viditelné části státu (celé uvnitř mapy),
+    // když nic, menší písmo, pak vedle státu s čarou; na výchozím pohledu vždy (krajně i přes jiný popisek)
+    function umistiDulezity(f, nazev) {
+      var uzel = gZeme.selectAll('path').filter(function (d) { return d === f; }).node();
+      function uvnitr(pt) {
+        if (uzel && uzel.isPointInFill && window.DOMPoint) { try { return uzel.isPointInFill(new DOMPoint(pt[0], pt[1])); } catch (e) {} }
+        var ll = projekce.invert(pt); return !!ll && d3.geoContains(f, ll);
+      }
+      var vx0 = tCil.invertX(0), vx1 = tCil.invertX(W), vy0 = tCil.invertY(0), vy1 = tCil.invertY(H), bb = cesta.bounds(f);
+      var X0 = Math.max(vx0, bb[0][0]), X1 = Math.min(vx1, bb[1][0]), Y0 = Math.max(vy0, bb[0][1]), Y1 = Math.min(vy1, bb[1][1]);
+      if (!(X0 < X1 && Y0 < Y1)) return null;
+      var cil = projekce(DULEZITE[f.properties.id]) || [(X0 + X1) / 2, (Y0 + Y1) / 2];
+      cil = [Math.max(X0, Math.min(X1, cil[0])), Math.max(Y0, Math.min(Y1, cil[1]))];
+      var meritka = [1, 0.9, 0.8, 0.7, 0.62], i, j, m;
+      var base = fs * (maly ? 0.9 : 0.88);
+      function rozmery(mm) { var f0 = base * mm; return { f0: f0, w: nazev.length * f0 * 0.56 + 4 / kk, h: f0 * 1.25 }; }
+      function obd(pt, z) { return [pt[0] - z.w / 2, pt[1] - z.h / 2, pt[0] + z.w / 2, pt[1] + z.h / 2]; }
+      // 1) střed popisku ve státě, co nejblíž k preferovanému bodu a co největší část textu uvnitř;
+      // 2) když se to nevejde (Holandsko), radši vedle státu (moře, DULEZITE_VEN) s krátkou čarou než drobné písmo
+      var ven = DULEZITE_VEN[f.properties.id] && projekce(DULEZITE_VEN[f.properties.id]);
+      function vedle(z) {
+        var s = ven || cil;
+        for (i = 0; i <= 6; i++) for (j = 0; j < (i ? 16 : 1); j++) {
+          var an = (j / 16 + 0.5) * 2 * Math.PI, p2 = [s[0] + Math.cos(an) * i * 0.3 * z.w, s[1] + Math.sin(an) * i * 0.9 * z.h], r2 = obd(p2, z);
+          if (!mimoObraz(r2) && !koliduje(r2) && !uvnitr(p2)) return { pt: p2, r: r2, f0: z.f0, cara: [cil[0] - p2[0], cil[1] - p2[1]] };
+        }
+        return null;
+      }
+      var posledni = null;
+      for (m = 0; m < meritka.length; m++) {
+        var z = rozmery(meritka[m]), krok = Math.max(z.h * 0.6, 3 / kk), best = null;
+        for (var y = Y0 + krok / 2; y < Y1; y += krok) for (var x = X0 + krok / 4; x < X1; x += krok) {
+          var pt = [x, y], r = obd(pt, z);
+          if (mimoObraz(r) || koliduje(r) || !uvnitr(pt)) continue;
+          var vzorky = [[r[0], r[1]], [r[2], r[1]], [r[0], r[3]], [r[2], r[3]], [r[0], pt[1]], [r[2], pt[1]]], n = 0;
+          for (j = 0; j < vzorky.length; j++) if (uvnitr(vzorky[j])) n++;
+          var sk = n / vzorky.length - Math.hypot(x - cil[0], y - cil[1]) / z.w * 0.6;
+          if (!best || sk > best.sk) best = { sk: sk, pt: pt, r: r, z: z, n: n };
+        }
+        if (best && best.n >= 2) return { pt: best.pt, r: best.r, f0: best.z.f0, cara: null };
+        if (best) posledni = best;
+        if (meritka[m] >= 0.8) { var v = vedle(z); if (v) return v; }
+      }
+      if (posledni) return { pt: posledni.pt, r: posledni.r, f0: posledni.z.f0, cara: null };
+      for (m = 0; m < meritka.length; m++) { var v2 = vedle(rozmery(meritka[m])); if (v2) return v2; }
+      if (!vychozi) return null;
+      var z3 = rozmery(meritka[meritka.length - 1]);
+      return { pt: cil, r: obd(cil, z3), f0: z3.f0, cara: null };
+    }
     plochy.forEach(function (x) {
       var c = stredPopisku(x.f), nazev = zkrat(x.f.properties.nazevPopisku || jmeno(x.f));
+      if (x.p === 1.5) {
+        var u = umistiDulezity(x.f, nazev); if (!u) return;
+        umistene.push(u.r); x.f._lbl = u.pt; x.f._fs = u.f0; x.f._posun = true; x.f._cara = u.cara; ok.push(x.f);
+        return;
+      }
       // státy katalogu: zkouší se střed, pak posuny dál a dál od středu, a když nic, menší písmo (bez čar k popisku)
       var meritka = x.p === 2 ? [[1, 2], [0.86, 2], [0.74, 3], [0.74, 6]] : [[1, 0]], volba = null, f0, w, h;
       var kotva = x.p === 2 && KOTVY[x.f.properties.id], kotvaCara = null, kotvaOk = false;
@@ -736,6 +804,7 @@
         f0 = (x.p === 2 ? fs * (maly ? 0.86 : 0.9) : x.p === 0 ? fs * 0.85 : fs) * m;
         w = nazev.length * f0 * 0.56 + 4 / kk; h = f0 * 1.25;
         var kandidati = [[0, 0]];
+        if (x.p === 0 && !state.c) for (var oi = 0; oi < 8; oi++) { var ao = oi / 8 * 2 * Math.PI; kandidati.push([Math.cos(ao) * 0.5 * w, Math.sin(ao) * 1.1 * h]); }
         if (x.p === 2) {
           var ring = [];
           for (var ri = 1; ri <= mm[1]; ri++) for (var ai = 0; ai < 16; ai++) { var an = ai / 16 * 2 * Math.PI; ring.push([Math.cos(an) * ri * 0.45 * w, Math.sin(an) * ri * 0.9 * h]); }
@@ -747,6 +816,7 @@
           return kandidati.some(function (o) {
             var pt = [c[0] + o[0], c[1] + o[1]], r = [pt[0] - w / 2, pt[1] - h / 2, pt[0] + w / 2, pt[1] + h / 2];
             if (x.p === 2 && !podminka(pt)) return false;
+            if (x.p === 0 && (o[0] || o[1])) { var llo = projekce.invert(pt); if (!llo || !d3.geoContains(x.f, llo)) return false; }
             if (x.p !== 2 && mimoObraz(r)) return false;
             if (!koliduje(r)) { volba = [o, r]; return true; } return false;
           });
