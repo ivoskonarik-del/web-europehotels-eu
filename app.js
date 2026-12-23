@@ -463,12 +463,44 @@
     var dole = W < 600 ? 64 : 44, nahore = W < 600 ? 52 : 56;
     // Mercator (21. 12.): výřez dat (zeměpisný obdélník) je v něm přesně obdélník, takže okraj mapy je čistý, bez šikmých řezů
     projekce = d3.geoMercator().fitExtent([[10, nahore], [W - 10, H - dole]], RAM);
-    var b = d3.geoPath(projekce).bounds({ type: 'MultiPoint', coordinates: [[SVET.x0 + 0.5, SVET.y0 + 0.5], [SVET.x1 - 0.5, SVET.y1 - 0.5]] });
+    vycentrujNaCesko(10, nahore, W - 10, H - dole, 4);
+    var b =d3.geoPath(projekce).bounds({ type: 'MultiPoint', coordinates: [[SVET.x0 + 0.5, SVET.y0 + 0.5], [SVET.x1 - 0.5, SVET.y1 - 0.5]] });
     ramec = b;
     projekce.clipExtent(b);
     zb.translateExtent(b).scaleExtent([Math.max(W / (b[1][0] - b[0][0]), H / (b[1][1] - b[0][1])), 160]);
     cesta = d3.geoPath(projekce);
     kresliZeme();
+  }
+
+  // 23. 12. (Láďa: „Česko zhruba uprostřed“ + podle jeho předlohy nahoře Island, dole celý Egypt s popiskem, bude tam mít
+  // ubytování): střed mapy = Česko, přiblížení nejvýš jako dřív; mapa se oddálí, aby se vešly Sicílie, Kréta, Gibraltar,
+  // Portugalsko, Irsko, celý Egypt a (na PC vždy, na mobilu jen při oddálení nejvýš o 15 %) Island.
+  // Mobil (užší a vyšší mapa): oddálení nejvýš na 75 %, Egypt jen sever s popiskem, Island ne.
+  var STRED_CZ = [15.4, 49.8];
+  var NUTNE_BODY = [[15.1, 36.6], [12.4, 37.9], [24.8, 34.8], [26.3, 35.2], [-5.6, 36], [-9.5, 38.7], [-8.8, 42.1], [-10.5, 52]];
+  var EGYPT_BODY = [[24.7, 21.9], [36.9, 21.9], [25, 31.7], [32.3, 31.4], [34.3, 31.3]];
+  var ISLAND_BODY = [[-24.5, 64.2], [-16, 66.5], [-13.5, 65.1]];
+  // y0 = spodek tlačítek (vpravo nahoře); Island vlevo nahoře smí až k hornímu okraji mapy (hore)
+  function vycentrujNaCesko(x0, y0, x1, y1, hore) {
+    var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, okraj = W < 600 ? 6 : 12;
+    projekce.translate([0, 0]);
+    var c = projekce(STRED_CZ);
+    function pomer(body, top) {
+      return d3.min(body, function (p) {
+        var q = projekce(p), dx = Math.abs(q[0] - c[0]), dy = Math.abs(q[1] - c[1]);
+        return Math.min(dx ? (cx - x0 - okraj) / dx : Infinity, dy ? ((q[1] < c[1] ? cy - top : y1 - cy) - okraj) / dy : Infinity);
+      });
+    }
+    var r = Math.min(1, pomer(NUTNE_BODY, y0), pomer(EGYPT_BODY, y0)), rIs = pomer(ISLAND_BODY, hore);
+    if (W >= 600 || rIs >= 0.85 * r) r = Math.min(r, rIs);
+    // mobil: oddálit nejvýš na 75 % (celý Egypt by chtěl ~67 % a Česko by bylo drobné); vejde se sever Egypta s popiskem
+    if (W < 600) r = Math.max(r, Math.min(1, pomer(NUTNE_BODY, y0)) * 0.75);
+    // jižní okraj dat (12° s. š.) musí zůstat pod spodkem mapy, jinak by zoom.constrain Česko posunul ze středu
+    var qj = projekce([STRED_CZ[0], SVET.y0 + 0.5]);
+    r = Math.max(r, (H - cy) / (qj[1] - c[1]));
+    projekce.scale(projekce.scale() * r).translate([0, 0]);
+    c = projekce(STRED_CZ);
+    projekce.translate([cx - c[0], cy - c[1]]);
   }
 
   function kresliZeme() {
@@ -586,7 +618,7 @@
   }
 
   function bezPohybu() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
-  var kCil = 1;
+  var kCil = 1, cilTransform = null;
   // posun a přiblížení: myš táhnutím, kolečko jen s Ctrl/⌘ (trackpad gesto ano), dotyk dvěma prsty, tlačítka +/−/Celá Evropa.
   // Jedním prstem a samotným kolečkem se dál roluje stránka, mapa ji neuvězní.
   var zb = d3.zoom().scaleExtent([0.8, 160])
@@ -648,6 +680,7 @@
     var kmin = zb.scaleExtent()[0];
     if (tr.k < kmin) { kCil = kmin; tr = d3.zoomIdentity.translate(W / 2, H / 2).scale(kmin).translate(-x, -y); }
     tr = zb.constrain()(tr, [[0, 0], [W, H]], zb.translateExtent());
+    cilTransform = tr;
     if (okamzite || bezPohybu()) svg.interrupt().call(zb.transform, tr);
     else svg.transition().duration(600).ease(d3.easeCubicOut).call(zb.transform, tr);
   }
@@ -672,6 +705,9 @@
     var umistene = [], ok = [];
     var katalog = data.filter(povinny);
     function kdeJe(pt) { var ll = projekce.invert(pt); if (!ll) return null; for (var i = 0; i < katalog.length; i++) if (d3.geoContains(katalog[i], ll)) return katalog[i]; return null; }
+    // 23. 12.: popisky ostatních států jen celé uvnitř mapy (po vycentrování na Česko se jinak ořezávaly na okraji)
+    var tCil = bezAnimace ? aktTransform : (cilTransform || aktTransform);
+    function mimoObraz(r) { return tCil.applyX(r[0]) < 2 || tCil.applyX(r[2]) > W - 2 || tCil.applyY(r[1]) < 2 || tCil.applyY(r[3]) > H - 2; }
     function koliduje(r) { return umistene.some(function (u) { return r[0] < u[2] && r[2] > u[0] && r[1] < u[3] && r[3] > u[1]; }); }
     plochy.forEach(function (x) {
       var c = stredPopisku(x.f), nazev = zkrat(x.f.properties.nazevPopisku || jmeno(x.f));
@@ -711,6 +747,7 @@
           return kandidati.some(function (o) {
             var pt = [c[0] + o[0], c[1] + o[1]], r = [pt[0] - w / 2, pt[1] - h / 2, pt[0] + w / 2, pt[1] + h / 2];
             if (x.p === 2 && !podminka(pt)) return false;
+            if (x.p !== 2 && mimoObraz(r)) return false;
             if (!koliduje(r)) { volba = [o, r]; return true; } return false;
           });
         });
