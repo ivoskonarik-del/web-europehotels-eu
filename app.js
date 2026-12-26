@@ -4,16 +4,16 @@
   'use strict';
 
   // ---------- Státy (pořadí podle zadání) a jejich úrovně ----------
-  var STATY = ['cz', 'sk', 'pl', 'hu', 'si', 'hr', 'it', 'de', 'at'];
-  var ISO = { cz: 'CZ', sk: 'SK', pl: 'PL', hu: 'HU', si: 'SI', hr: 'HR', it: 'IT', de: 'DE', at: 'AT' };
+  var STATY = ['cz', 'sk', 'pl', 'hu', 'si', 'hr', 'it', 'de', 'at', 'ch', 'fr'];
+  var ISO = { cz: 'CZ', sk: 'SK', pl: 'PL', hu: 'HU', si: 'SI', hr: 'HR', it: 'IT', de: 'DE', at: 'AT', ch: 'CH', fr: 'FR' };
   var NAZVY = {
-    cs: { cz: 'Česko', sk: 'Slovensko', pl: 'Polsko', hu: 'Maďarsko', si: 'Slovinsko', hr: 'Chorvatsko', it: 'Itálie', de: 'Německo', at: 'Rakousko' },
-    en: { cz: 'Czechia', sk: 'Slovakia', pl: 'Poland', hu: 'Hungary', si: 'Slovenia', hr: 'Croatia', it: 'Italy', de: 'Germany', at: 'Austria' },
-    sk: { cz: 'Česko', sk: 'Slovensko', pl: 'Poľsko', hu: 'Maďarsko', si: 'Slovinsko', hr: 'Chorvátsko', it: 'Taliansko', de: 'Nemecko', at: 'Rakúsko' },
-    de: { cz: 'Tschechien', sk: 'Slowakei', pl: 'Polen', hu: 'Ungarn', si: 'Slowenien', hr: 'Kroatien', it: 'Italien', de: 'Deutschland', at: 'Österreich' },
-    pl: { cz: 'Czechy', sk: 'Słowacja', pl: 'Polska', hu: 'Węgry', si: 'Słowenia', hr: 'Chorwacja', it: 'Włochy', de: 'Niemcy', at: 'Austria' },
-    hu: { cz: 'Csehország', sk: 'Szlovákia', pl: 'Lengyelország', hu: 'Magyarország', si: 'Szlovénia', hr: 'Horvátország', it: 'Olaszország', de: 'Németország', at: 'Ausztria' },
-    it: { cz: 'Cechia', sk: 'Slovacchia', pl: 'Polonia', hu: 'Ungheria', si: 'Slovenia', hr: 'Croazia', it: 'Italia', de: 'Germania', at: 'Austria' }
+    cs: { cz: 'Česko', sk: 'Slovensko', pl: 'Polsko', hu: 'Maďarsko', si: 'Slovinsko', hr: 'Chorvatsko', it: 'Itálie', de: 'Německo', at: 'Rakousko', ch: 'Švýcarsko', fr: 'Francie' },
+    en: { cz: 'Czechia', sk: 'Slovakia', pl: 'Poland', hu: 'Hungary', si: 'Slovenia', hr: 'Croatia', it: 'Italy', de: 'Germany', at: 'Austria', ch: 'Switzerland', fr: 'France' },
+    sk: { cz: 'Česko', sk: 'Slovensko', pl: 'Poľsko', hu: 'Maďarsko', si: 'Slovinsko', hr: 'Chorvátsko', it: 'Taliansko', de: 'Nemecko', at: 'Rakúsko', ch: 'Švajčiarsko', fr: 'Francúzsko' },
+    de: { cz: 'Tschechien', sk: 'Slowakei', pl: 'Polen', hu: 'Ungarn', si: 'Slowenien', hr: 'Kroatien', it: 'Italien', de: 'Deutschland', at: 'Österreich', ch: 'Schweiz', fr: 'Frankreich' },
+    pl: { cz: 'Czechy', sk: 'Słowacja', pl: 'Polska', hu: 'Węgry', si: 'Słowenia', hr: 'Chorwacja', it: 'Włochy', de: 'Niemcy', at: 'Austria', ch: 'Szwajcaria', fr: 'Francja' },
+    hu: { cz: 'Csehország', sk: 'Szlovákia', pl: 'Lengyelország', hu: 'Magyarország', si: 'Szlovénia', hr: 'Horvátország', it: 'Olaszország', de: 'Németország', at: 'Ausztria', ch: 'Svájc', fr: 'Franciaország' },
+    it: { cz: 'Cechia', sk: 'Slovacchia', pl: 'Polonia', hu: 'Ungheria', si: 'Slovenia', hr: 'Croazia', it: 'Italia', de: 'Germania', at: 'Austria', ch: 'Svizzera', fr: 'Francia' }
   };
   // názvy úrovní [regiony, podregiony] podle státu
   var UROVNE = {
@@ -33,10 +33,17 @@
           de: ['Länder', 'Circondari'], at: ['Länder', 'Distretti'], it: ['Regioni', 'Province'], hr: ['Regioni', 'Contee'], si: ['Regioni', 'Regioni statistiche'] }
   };
   // AT, PL, HU (20. 12. 2026): mapa hotová až po okresy, ubytování zatím nejsou -> „nově na mapě“, ne šrafa „připravujeme“
-  var HOTOVE = { at: 1, pl: 1, hu: 1 };
+  var HOTOVE = { at: 1, pl: 1, hu: 1, ch: 1, fr: 1, si: 1 };   // CH, FR, SI 26. 12. 2026
   UROVNE.cs.at = ['Spolkové země', 'Okresy']; UROVNE.cs.pl = ['Vojvodství', 'Okresy (powiaty)']; UROVNE.cs.hu = ['Župy', 'Okresy (járások)'];
   UROVNE.sk.at = ['Spolkové krajiny', 'Okresy']; UROVNE.sk.pl = ['Vojvodstvá', 'Okresy (powiaty)']; UROVNE.sk.hu = ['Župy', 'Okresy (járások)'];
   UROVNE.en.at = ['Federal states', 'Districts']; UROVNE.en.pl = ['Voivodeships', 'Counties (powiaty)']; UROVNE.en.hu = ['Counties', 'Districts (járások)'];
+  UROVNE.cs.ch = ["Kantony", "Okresy"]; UROVNE.cs.fr = ["Regiony", "Departementy"]; UROVNE.cs.si = ["Regiony", "Občiny"];
+  UROVNE.sk.ch = ["Kantóny", "Okresy"]; UROVNE.sk.fr = ["Regióny", "Departementy"]; UROVNE.sk.si = ["Regióny", "Občiny"];
+  UROVNE.en.ch = ["Cantons", "Districts"]; UROVNE.en.fr = ["Regions", "Departments"]; UROVNE.en.si = ["Regions", "Municipalities"];
+  UROVNE.de.ch = ["Kantone", "Bezirke"]; UROVNE.de.fr = ["Regionen", "Départements"]; UROVNE.de.si = ["Regionen", "Gemeinden"];
+  UROVNE.pl.ch = ["Kantony", "Okręgi"]; UROVNE.pl.fr = ["Regiony", "Departamenty"]; UROVNE.pl.si = ["Regiony", "Gminy"];
+  UROVNE.hu.ch = ["Kantonok", "Járások"]; UROVNE.hu.fr = ["Régiók", "Megyék"]; UROVNE.hu.si = ["Régiók", "Községek"];
+  UROVNE.it.ch = ["Cantoni", "Distretti"]; UROVNE.it.fr = ["Regioni", "Dipartimenti"]; UROVNE.it.si = ["Regioni", "Comuni"];
   // názvy regionů podle jazyka (okresy zůstávají v místním jazyce, jak je píší mapy i místní)
   var REGIONY = {
     AT11: ['Burgenland', 'Burgenland', 'Burgenland', 'Burgenland', 'Burgenland', 'Burgenland', 'Burgenland'], AT12: ['Dolní Rakousy', 'Dolné Rakúsko', 'Lower Austria', 'Niederösterreich', 'Dolna Austria', 'Alsó-Ausztria', 'Bassa Austria'],
@@ -51,6 +58,58 @@
     'PL-SL': ['Slezské', 'Sliezske', 'Silesia', 'Schlesien', 'Śląskie', 'Szilézia', 'Slesia'], 'PL-WN': ['Varmijsko-mazurské', 'Varmsko-mazurské', 'Warmia-Masuria', 'Ermland-Masuren', 'Warmińsko-Mazurskie', 'Varmia-Mazúria', 'Varmia-Masuria'],
     'PL-WP': ['Velkopolské', 'Veľkopoľské', 'Greater Poland', 'Großpolen', 'Wielkopolskie', 'Nagy-Lengyelország', 'Grande Polonia'], 'PL-ZP': ['Západopomořské', 'Západopomoranské', 'West Pomerania', 'Westpommern', 'Zachodniopomorskie', 'Nyugat-Pomeránia', 'Pomerania Occidentale'],
     HU110: ['Budapešť', 'Budapešť', 'Budapest', 'Budapest', 'Budapeszt', 'Budapest', 'Budapest'],
+    // CH, FR, SI (26. 12. 2026)
+    CH011: ["Vaud", "Vaud", "Vaud", "Waadt", "Vaud", "Vaud", "Vaud"],
+    CH012: ["Valais", "Valais", "Valais", "Wallis", "Valais", "Valais", "Vallese"],
+    CH013: ["Ženeva", "Ženeva", "Geneva", "Genf", "Genewa", "Genf", "Ginevra"],
+    CH021: ["Bern", "Bern", "Bern", "Bern", "Berno", "Bern", "Berna"],
+    CH022: ["Fribourg", "Fribourg", "Fribourg", "Freiburg", "Fryburg", "Fribourg", "Friburgo"],
+    CH023: ["Solothurn", "Solothurn", "Solothurn", "Solothurn", "Solura", "Solothurn", "Soletta"],
+    CH024: ["Neuchâtel", "Neuchâtel", "Neuchâtel", "Neuenburg", "Neuchâtel", "Neuchâtel", "Neuchâtel"],
+    CH025: ["Jura", "Jura", "Jura", "Jura", "Jura", "Jura", "Giura"],
+    CH031: ["Basilej-město", "Bazilej-mesto", "Basel-Stadt", "Basel-Stadt", "Bazylea-Miasto", "Bázel-Város", "Basilea Città"],
+    CH032: ["Basilej-venkov", "Bazilej-vidiek", "Basel-Landschaft", "Basel-Landschaft", "Bazylea-Okręg", "Bázel-Vidék", "Basilea Campagna"],
+    CH033: ["Aargau", "Aargau", "Aargau", "Aargau", "Argowia", "Aargau", "Argovia"],
+    CH040: ["Curych", "Zürich", "Zurich", "Zürich", "Zurych", "Zürich", "Zurigo"],
+    CH051: ["Glarus", "Glarus", "Glarus", "Glarus", "Glarus", "Glarus", "Glarona"],
+    CH052: ["Schaffhausen", "Schaffhausen", "Schaffhausen", "Schaffhausen", "Szafuza", "Schaffhausen", "Sciaffusa"],
+    CH053: ["Appenzell Ausserrhoden", "Appenzell Ausserrhoden", "Appenzell Ausserrhoden", "Appenzell Ausserrhoden", "Appenzell Ausserrhoden", "Appenzell Ausserrhoden", "Appenzello Esterno"],
+    CH054: ["Appenzell Innerrhoden", "Appenzell Innerrhoden", "Appenzell Innerrhoden", "Appenzell Innerrhoden", "Appenzell Innerrhoden", "Appenzell Innerrhoden", "Appenzello Interno"],
+    CH055: ["St. Gallen", "St. Gallen", "St. Gallen", "St. Gallen", "Sankt Gallen", "St. Gallen", "San Gallo"],
+    CH056: ["Graubünden", "Graubünden", "Graubünden", "Graubünden", "Gryzonia", "Graubünden", "Grigioni"],
+    CH057: ["Thurgau", "Thurgau", "Thurgau", "Thurgau", "Turgowia", "Thurgau", "Turgovia"],
+    CH061: ["Lucern", "Luzern", "Lucerne", "Luzern", "Lucerna", "Luzern", "Lucerna"],
+    CH062: ["Uri", "Uri", "Uri", "Uri", "Uri", "Uri", "Uri"],
+    CH063: ["Schwyz", "Schwyz", "Schwyz", "Schwyz", "Schwyz", "Schwyz", "Svitto"],
+    CH064: ["Obwalden", "Obwalden", "Obwalden", "Obwalden", "Obwalden", "Obwalden", "Obvaldo"],
+    CH065: ["Nidwalden", "Nidwalden", "Nidwalden", "Nidwalden", "Nidwalden", "Nidwalden", "Nidvaldo"],
+    CH066: ["Zug", "Zug", "Zug", "Zug", "Zug", "Zug", "Zugo"],
+    CH070: ["Ticino", "Ticino", "Ticino", "Tessin", "Ticino", "Ticino", "Ticino"],
+    FR1: ["Île-de-France (Paříž)", "Île-de-France (Paríž)", "Île-de-France (Paris)", "Île-de-France (Paris)", "Île-de-France (Paryż)", "Île-de-France (Párizs)", "Île-de-France (Parigi)"],
+    FRB: ["Centre-Val de Loire", "Centre-Val de Loire", "Centre-Val de Loire", "Centre-Val de Loire", "Centre-Val de Loire", "Centre-Val de Loire", "Centro-Valle della Loira"],
+    FRC: ["Burgundsko-Franche-Comté", "Burgundsko-Franche-Comté", "Burgundy-Franche-Comté", "Burgund-Franche-Comté", "Burgundia-Franche-Comté", "Burgundia-Franche-Comté", "Borgogna-Franca Contea"],
+    FRD: ["Normandie", "Normandia", "Normandy", "Normandie", "Normandia", "Normandia", "Normandia"],
+    FRE: ["Hauts-de-France", "Hauts-de-France", "Hauts-de-France", "Hauts-de-France", "Hauts-de-France", "Hauts-de-France", "Hauts-de-France"],
+    FRF: ["Grand Est", "Grand Est", "Grand Est", "Grand Est", "Grand Est", "Grand Est", "Grand Est"],
+    FRG: ["Pays de la Loire", "Pays de la Loire", "Pays de la Loire", "Pays de la Loire", "Pays de la Loire", "Pays de la Loire", "Paesi della Loira"],
+    FRH: ["Bretaň", "Bretónsko", "Brittany", "Bretagne", "Bretania", "Bretagne", "Bretagna"],
+    FRI: ["Nová Akvitánie", "Nové Akvitánsko", "Nouvelle-Aquitaine", "Nouvelle-Aquitaine", "Nowa Akwitania", "Új-Akvitánia", "Nuova Aquitania"],
+    FRJ: ["Okcitánie", "Okcitánsko", "Occitania", "Okzitanien", "Oksytania", "Okcitánia", "Occitania"],
+    FRK: ["Auvergne-Rhône-Alpes", "Auvergne-Rhône-Alpes", "Auvergne-Rhône-Alpes", "Auvergne-Rhône-Alpes", "Owernia-Rodan-Alpy", "Auvergne-Rhône-Alpes", "Alvernia-Rodano-Alpi"],
+    FRL: ["Provence a Azurové pobřeží", "Provence a Azúrové pobrežie", "Provence & French Riviera", "Provence & Côte d’Azur", "Prowansja-Lazurowe Wyb.", "Provence és Côte d’Azur", "Provenza-Costa Azzurra"],
+    FRM: ["Korsika", "Korzika", "Corsica", "Korsika", "Korsyka", "Korzika", "Corsica"],
+    SI031: ["Pomurska", "Pomurska", "Mura", "Mur-Region", "Pomurska", "Mura-vidék", "Pomurska"],
+    SI032: ["Podravska", "Podravska", "Drava", "Drau-Region", "Podravska", "Dráva-vidék", "Podravska"],
+    SI033: ["Koroška", "Koroška", "Carinthia", "Kärnten", "Koroška", "Karintia", "Carinzia"],
+    SI034: ["Savinjska", "Savinjska", "Savinja", "Savinjska", "Savinjska", "Savinjska", "Savinjska"],
+    SI035: ["Zasavska", "Zasavska", "Central Sava", "Zasavska", "Zasavska", "Zasavska", "Zasavska"],
+    SI036: ["Posavska", "Posavska", "Lower Sava", "Posavska", "Posavska", "Posavska", "Posavska"],
+    SI037: ["Jihovýchodní Slovinsko", "Juhovýchodné Slovinsko", "Southeast Slovenia", "Südostslowenien", "Słowenia Płd.-Wschodnia", "Délkelet-Szlovénia", "Slovenia sudorientale"],
+    SI038: ["Primorsko-notranjska", "Primorsko-notranjska", "Littoral-Inner Carniola", "Primorsko-notranjska", "Primorsko-notranjska", "Primorsko-notranjska", "Primorsko-notranjska"],
+    SI041: ["Střední Slovinsko", "Stredné Slovinsko", "Central Slovenia", "Zentralslowenien", "Słowenia Środkowa", "Közép-Szlovénia", "Slovenia centrale"],
+    SI042: ["Gorenjska", "Gorenjska", "Upper Carniola", "Oberkrain", "Gorenjska", "Gorenjska", "Alta Carniola"],
+    SI043: ["Goriška", "Goriška", "Gorizia", "Goriška", "Goriška", "Goriška", "Goriziano"],
+    SI044: ["Pobřeží a Kras", "Pobrežie a Kras", "Coastal-Karst", "Küste und Karst", "Wybrzeże i Kras", "Tengerpart és Karszt", "Litorale-Carso"],
     CZ010: ['Hlavní město Praha', 'Hlavné mesto Praha', 'Prague', 'Prag', 'Praga', 'Prága', 'Praga']
   };
   var JIDX = { cs: 0, sk: 1, en: 2, de: 3, pl: 4, hu: 5, it: 6 };
@@ -66,7 +125,7 @@
       heroTitle: 'Najděte ubytování v celé Evropě', heroSub: [' v katalogu, mapa pokrývá ', ' států. Rezervujete přímo u ubytovatele.'], searchBtn: 'Vyhledat', srcPhoto: 'fotografie', noPhoto: 'bez fotky', detail: 'Detail',
       searchLabel: 'Hledat ubytování', searchPh: 'Obec, město nebo hotel',
       europe: 'Evropa', states: 'Státy', back: '‹ Zpět', results: 'Výsledky hledání',
-      nStates: '9 států', acc: ['ubytování', 'ubytování', 'ubytování'], soon: 'připravujeme', zeroSoon: '0 ubytování, připravujeme',
+      nStates: '11 států', acc: ['ubytování', 'ubytování', 'ubytování'], soon: 'připravujeme', zeroSoon: '0 ubytování, připravujeme',
       soonNote: 'V tomto státě katalog teprve plníme. Regiony jsou připravené, ubytování přibudou.',
       allIn: 'Ubytování', all: 'Vše', sort: 'Řadit', sortStars: 'hvězdičky', sortName: 'název', sortPrice: 'cena', more: 'Zobrazit další',
       web: 'Web a rezervace', direct: 'rezervace přímo u ubytovatele', from: 'od', night: 'noc', beds: 'lůžek',
@@ -87,7 +146,7 @@
       heroTitle: 'Nájdite ubytovanie v celej Európe', heroSub: [' v katalógu, mapa pokrýva ', ' krajín. Rezervujete priamo u ubytovateľa.'], searchBtn: 'Hľadať', srcPhoto: 'fotografie', noPhoto: 'bez fotky', detail: 'Detail',
       searchLabel: 'Hľadať ubytovanie', searchPh: 'Obec, mesto alebo hotel',
       europe: 'Európa', states: 'Krajiny', back: '‹ Späť', results: 'Výsledky hľadania',
-      nStates: '9 krajín', acc: ['ubytovanie', 'ubytovania', 'ubytovaní'], soon: 'pripravujeme', zeroSoon: '0 ubytovaní, pripravujeme',
+      nStates: '11 krajín', acc: ['ubytovanie', 'ubytovania', 'ubytovaní'], soon: 'pripravujeme', zeroSoon: '0 ubytovaní, pripravujeme',
       soonNote: 'V tejto krajine katalóg ešte len plníme. Regióny sú pripravené, ubytovanie pribudne.',
       allIn: 'Ubytovanie', all: 'Všetko', sort: 'Zoradiť', sortStars: 'hviezdičky', sortName: 'názov', sortPrice: 'cena', more: 'Zobraziť ďalšie',
       web: 'Web a rezervácia', direct: 'rezervácia priamo u ubytovateľa', from: 'od', night: 'noc', beds: 'lôžok',
@@ -108,7 +167,7 @@
       heroTitle: 'Find a place to stay anywhere in Europe', heroSub: [' in the catalogue, the map covers ', ' countries. Book directly with the host.'], searchBtn: 'Search', srcPhoto: 'photos', noPhoto: 'no photo', detail: 'Details',
       searchLabel: 'Search accommodation', searchPh: 'Hotel, town or area',
       europe: 'Europe', states: 'Countries', back: '‹ Back', results: 'Search results',
-      nStates: '9 countries', acc: ['place to stay', 'places to stay', 'places to stay'], soon: 'coming soon', zeroSoon: '0 places, coming soon',
+      nStates: '11 countries', acc: ['place to stay', 'places to stay', 'places to stay'], soon: 'coming soon', zeroSoon: '0 places, coming soon',
       soonNote: 'We are still filling the catalogue for this country. Regions are ready, places to stay will follow.',
       allIn: 'Places to stay', all: 'All', sort: 'Sort', sortStars: 'stars', sortName: 'name', sortPrice: 'price', more: 'Show more',
       web: 'Website & booking', direct: 'book directly with the host', from: 'from', night: 'night', beds: 'beds',
@@ -129,7 +188,7 @@
       heroTitle: 'Unterkunft in ganz Europa finden', heroSub: [' im Katalog, die Karte umfasst ', ' Länder. Direkt beim Gastgeber buchen.'], searchBtn: 'Suchen', srcPhoto: 'Fotos', noPhoto: 'ohne Foto', detail: 'Details',
       searchLabel: 'Unterkunft suchen', searchPh: 'Hotel, Ort oder Region',
       europe: 'Europa', states: 'Länder', back: '‹ Zurück', results: 'Suchergebnisse',
-      nStates: '9 Länder', acc: ['Unterkunft', 'Unterkünfte', 'Unterkünfte'], soon: 'in Vorbereitung', zeroSoon: '0 Unterkünfte, in Vorbereitung',
+      nStates: '11 Länder', acc: ['Unterkunft', 'Unterkünfte', 'Unterkünfte'], soon: 'in Vorbereitung', zeroSoon: '0 Unterkünfte, in Vorbereitung',
       soonNote: 'Für dieses Land füllen wir den Katalog gerade erst. Die Regionen sind bereit, Unterkünfte folgen.',
       allIn: 'Unterkünfte', all: 'Alle', sort: 'Sortieren', sortStars: 'Sterne', sortName: 'Name', sortPrice: 'Preis', more: 'Mehr anzeigen',
       web: 'Website & Buchung', direct: 'direkt beim Gastgeber buchen', from: 'ab', night: 'Nacht', beds: 'Betten',
@@ -152,7 +211,7 @@
     unassigned: 'nezařazeno',
     videosTitle: 'Videa', videosSub: 'Videa z oblastí v katalogu. Přehrají se až po kliknutí.', navVideos: 'videa',
     otherNote: 'Tento stát zatím v katalogu není. Ubytování v něm připravujeme, mapu si můžete prohlédnout, přiblížit a posunout.', allEurope: 'Celá Evropa', zoomHintWheel: 'Přiblížení: Ctrl + kolečko, nebo tlačítka +/−', zoomIn: 'Přiblížit', zoomOut: 'Oddálit', zoomTouch: 'Dvěma prsty přiblížíte a posunete',
-    srcAtPlHu: 'okresy AT, PL, HU',
+    srcAtPlHu: 'okresy AT, PL, HU, CH, SI',
     navBlog: 'novinky', lang: 'Jazyk', newOnMap: 'nově na mapě', soonHere: 'brzy ubytování', legendReady: 'nově na mapě, ubytování brzy',
     readyTitle: 'Zde brzy najdete ubytování', readyText: 'Mapa je hotová až po okresy: {r} a {s}. Ubytování sem přidáváme postupně.',
     readyTextR: 'Region je na mapě hotový: {s}. Ubytování sem přidáváme postupně.', readyTextS: 'Okres je na mapě připravený. Ubytování sem přidáváme postupně.',
@@ -164,7 +223,7 @@
     unassigned: 'nezaradené',
     videosTitle: 'Videá', videosSub: 'Videá z oblastí v katalógu. Prehrajú sa až po kliknutí.', navVideos: 'videá',
     otherNote: 'Táto krajina zatiaľ v katalógu nie je. Ubytovanie v nej pripravujeme, mapu si môžete pozrieť, priblížiť a posunúť.', allEurope: 'Celá Európa', zoomHintWheel: 'Priblíženie: Ctrl + koliesko alebo tlačidlá +/−', zoomIn: 'Priblížiť', zoomOut: 'Oddialiť', zoomTouch: 'Dvoma prstami priblížite a posuniete',
-    srcAtPlHu: 'okresy AT, PL, HU',
+    srcAtPlHu: 'okresy AT, PL, HU, CH, SI',
     navBlog: 'novinky', lang: 'Jazyk', newOnMap: 'nové na mape', soonHere: 'čoskoro ubytovanie', legendReady: 'nové na mape, ubytovanie čoskoro',
     readyTitle: 'Tu čoskoro nájdete ubytovanie', readyText: 'Mapa je hotová až po okresy: {r} a {s}. Ubytovanie sem pridávame postupne.',
     readyTextR: 'Región je na mape hotový: {s}. Ubytovanie sem pridávame postupne.', readyTextS: 'Okres je na mape pripravený. Ubytovanie sem pridávame postupne.',
@@ -176,7 +235,7 @@
     unassigned: 'unassigned',
     videosTitle: 'Videos', videosSub: 'Videos from areas in the catalogue. They play only after you click.', navVideos: 'videos',
     otherNote: 'This country is not in the catalogue yet. Places to stay are coming; you can already explore, zoom and pan the map.', allEurope: 'All of Europe', zoomHintWheel: 'Zoom: Ctrl + scroll, or the +/− buttons', zoomIn: 'Zoom in', zoomOut: 'Zoom out', zoomTouch: 'Use two fingers to zoom and move',
-    srcAtPlHu: 'districts AT, PL, HU',
+    srcAtPlHu: 'districts AT, PL, HU, CH, SI',
     navBlog: 'news', lang: 'Language', newOnMap: 'new on the map', soonHere: 'places to stay soon', legendReady: 'new on the map, listings soon',
     readyTitle: 'Places to stay coming soon', readyText: 'The map is complete down to districts: {r} and {s}. We are adding places to stay step by step.',
     readyTextR: 'This region is complete on the map: {s}. We are adding places to stay step by step.', readyTextS: 'This district is ready on the map. We are adding places to stay step by step.',
@@ -188,7 +247,7 @@
     unassigned: 'nicht zugeordnet',
     videosTitle: 'Videos', videosSub: 'Videos aus den Regionen im Katalog. Sie laden erst nach dem Klick.', navVideos: 'Videos',
     otherNote: 'Dieses Land ist noch nicht im Katalog. Unterkünfte sind in Vorbereitung; die Karte können Sie schon ansehen, zoomen und verschieben.', allEurope: 'Ganz Europa', zoomHintWheel: 'Zoomen: Strg + Mausrad oder die Tasten +/−', zoomIn: 'Vergrößern', zoomOut: 'Verkleinern', zoomTouch: 'Mit zwei Fingern zoomen und verschieben',
-    srcAtPlHu: 'Bezirke AT, PL, HU',
+    srcAtPlHu: 'Bezirke AT, PL, HU, CH, SI',
     navBlog: 'News', lang: 'Sprache', newOnMap: 'neu auf der Karte', soonHere: 'bald Unterkünfte', legendReady: 'neu auf der Karte, Unterkünfte bald',
     readyTitle: 'Hier finden Sie bald Unterkünfte', readyText: 'Die Karte ist bis auf Bezirksebene fertig: {r} und {s}. Unterkünfte kommen nach und nach dazu.',
     readyTextR: 'Diese Region ist auf der Karte fertig: {s}. Unterkünfte kommen nach und nach dazu.', readyTextS: 'Dieser Bezirk ist auf der Karte bereit. Unterkünfte kommen nach und nach dazu.',
@@ -202,7 +261,7 @@
     heroTitle: 'Znajdź nocleg w całej Europie', heroSub: [' w katalogu, mapa obejmuje ', ' krajów. Rezerwujesz bezpośrednio w obiekcie.'], searchBtn: 'Szukaj', srcPhoto: 'zdjęcia', noPhoto: 'brak zdjęcia', detail: 'Szczegóły',
     searchLabel: 'Szukaj noclegu', searchPh: 'Miejscowość, miasto lub hotel',
     europe: 'Europa', states: 'Kraje', back: '‹ Wstecz', results: 'Wyniki wyszukiwania',
-    nStates: '9 krajów', acc: ['nocleg', 'noclegi', 'noclegów'], soon: 'wkrótce', zeroSoon: '0 noclegów, wkrótce',
+    nStates: '11 krajów', acc: ['nocleg', 'noclegi', 'noclegów'], soon: 'wkrótce', zeroSoon: '0 noclegów, wkrótce',
     soonNote: 'Katalog dla tego kraju dopiero uzupełniamy. Regiony są gotowe, noclegi wkrótce się pojawią.',
     allIn: 'Noclegi', all: 'Wszystkie', sort: 'Sortuj', sortStars: 'gwiazdki', sortName: 'nazwa', sortPrice: 'cena', more: 'Pokaż więcej',
     web: 'Strona i rezerwacja', direct: 'rezerwacja bezpośrednio w obiekcie', from: 'od', night: 'noc', beds: ['łóżko', 'łóżka', 'łóżek'],
@@ -220,7 +279,7 @@
     pragueParts: 'Dzielnice', unassigned: 'bez przypisania',
     videosTitle: 'Filmy', videosSub: 'Filmy z regionów w katalogu. Odtwarzają się dopiero po kliknięciu.', navVideos: 'filmy',
     otherNote: 'Tego kraju nie ma jeszcze w katalogu. Noclegi przygotowujemy, a mapę możesz już oglądać, przybliżać i przesuwać.', allEurope: 'Cała Europa', zoomHintWheel: 'Przybliżanie: Ctrl + kółko myszy lub przyciski +/−', zoomIn: 'Przybliż', zoomOut: 'Oddal', zoomTouch: 'Dwoma palcami przybliżysz i przesuniesz mapę',
-    srcAtPlHu: 'powiaty AT, PL, HU',
+    srcAtPlHu: 'powiaty AT, PL, HU, CH, SI',
     navBlog: 'aktualności', lang: 'Język', newOnMap: 'nowość na mapie', soonHere: 'noclegi wkrótce', legendReady: 'nowość na mapie, noclegi wkrótce',
     readyTitle: 'Wkrótce znajdziesz tu noclegi', readyText: 'Mapa jest gotowa aż do poziomu powiatów: {r} i {s}. Noclegi dodajemy stopniowo.',
     readyTextR: 'Ten region jest już gotowy na mapie: {s}. Noclegi dodajemy stopniowo.', readyTextS: 'Ten powiat jest już gotowy na mapie. Noclegi dodajemy stopniowo.',
@@ -232,7 +291,7 @@
     heroTitle: 'Találjon szállást egész Európában', heroSub: [' a katalógusban, a térkép ', ' országot fed le. Közvetlenül a szállásadónál foglalhat.'], searchBtn: 'Keresés', srcPhoto: 'fotók', noPhoto: 'nincs fotó', detail: 'Részletek',
     searchLabel: 'Szállás keresése', searchPh: 'Település, város vagy szálloda',
     europe: 'Európa', states: 'Országok', back: '‹ Vissza', results: 'Találatok',
-    nStates: '9 ország', acc: ['szállás', 'szállás', 'szállás'], soon: 'hamarosan', zeroSoon: '0 szállás, hamarosan',
+    nStates: '11 ország', acc: ['szállás', 'szállás', 'szállás'], soon: 'hamarosan', zeroSoon: '0 szállás, hamarosan',
     soonNote: 'Ennek az országnak a katalógusát még most töltjük fel. A régiók elkészültek, a szállások hamarosan érkeznek.',
     allIn: 'Szállások', all: 'Összes', sort: 'Rendezés', sortStars: 'csillag', sortName: 'név', sortPrice: 'ár', more: 'Továbbiak',
     web: 'Weboldal és foglalás', direct: 'foglalás közvetlenül a szállásadónál', from: 'már', night: 'éj', beds: 'férőhely',
@@ -250,7 +309,7 @@
     pragueParts: 'Kerületek', unassigned: 'besorolás nélkül',
     videosTitle: 'Videók', videosSub: 'Videók a katalógus régióiból. Csak kattintás után indulnak.', navVideos: 'videók',
     otherNote: 'Ez az ország még nem szerepel a katalógusban. A szállásokat előkészítjük, a térképet viszont már most böngészheti, nagyíthatja és mozgathatja.', allEurope: 'Egész Európa', zoomHintWheel: 'Nagyítás: Ctrl + egérgörgő vagy a +/− gombok', zoomIn: 'Nagyítás', zoomOut: 'Kicsinyítés', zoomTouch: 'Két ujjal nagyíthat és mozgathat',
-    srcAtPlHu: 'AT, PL, HU járások',
+    srcAtPlHu: 'AT, PL, HU, CH, SI járások',
     navBlog: 'hírek', lang: 'Nyelv', newOnMap: 'új a térképen', soonHere: 'szállások hamarosan', legendReady: 'új a térképen, szállások hamarosan',
     readyTitle: 'Itt hamarosan szállásokat talál', readyText: 'A térkép járásszintig elkészült: {r} és {s}. A szállásokat folyamatosan töltjük fel.',
     readyTextR: 'Ez a régió elkészült a térképen: {s}. A szállásokat folyamatosan töltjük fel.', readyTextS: 'Ez a járás már elkészült a térképen. A szállásokat folyamatosan töltjük fel.',
@@ -262,7 +321,7 @@
     heroTitle: 'Trova un alloggio in tutta Europa', heroSub: [' nel catalogo, la mappa copre ', ' paesi. Prenoti direttamente con la struttura.'], searchBtn: 'Cerca', srcPhoto: 'foto', noPhoto: 'senza foto', detail: 'Dettagli',
     searchLabel: 'Cerca un alloggio', searchPh: 'Località, città o hotel',
     europe: 'Europa', states: 'Paesi', back: '‹ Indietro', results: 'Risultati della ricerca',
-    nStates: '9 paesi', acc: ['struttura', 'strutture', 'strutture'], soon: 'in arrivo', zeroSoon: '0 strutture, in arrivo',
+    nStates: '11 paesi', acc: ['struttura', 'strutture', 'strutture'], soon: 'in arrivo', zeroSoon: '0 strutture, in arrivo',
     soonNote: 'Stiamo ancora completando il catalogo per questo paese. Le regioni sono pronte, gli alloggi arriveranno a breve.',
     allIn: 'Alloggi', all: 'Tutti', sort: 'Ordina per', sortStars: 'stelle', sortName: 'nome', sortPrice: 'prezzo', more: 'Mostra altri',
     web: 'Sito e prenotazione', direct: 'prenotazione diretta con la struttura', from: 'da', night: 'notte', beds: ['posto letto', 'posti letto', 'posti letto'],
@@ -280,7 +339,7 @@
     pragueParts: 'Circoscrizioni', unassigned: 'non assegnate',
     videosTitle: 'Video', videosSub: 'Video dalle zone del catalogo. Partono solo dopo il clic.', navVideos: 'video',
     otherNote: 'Questo paese non è ancora nel catalogo. Gli alloggi sono in arrivo; intanto puoi esplorare la mappa, ingrandirla e spostarla.', allEurope: 'Tutta l’Europa', zoomHintWheel: 'Zoom: Ctrl + rotellina oppure i pulsanti +/−', zoomIn: 'Ingrandisci', zoomOut: 'Riduci', zoomTouch: 'Usa due dita per ingrandire e spostare la mappa',
-    srcAtPlHu: 'distretti AT, PL, HU',
+    srcAtPlHu: 'distretti AT, PL, HU, CH, SI',
     navBlog: 'novità', lang: 'Lingua', newOnMap: 'novità sulla mappa', soonHere: 'alloggi in arrivo', legendReady: 'novità sulla mappa, alloggi in arrivo',
     readyTitle: 'Presto qui troverai alloggi', readyText: 'La mappa è completa fino ai distretti: {r} e {s}. Aggiungiamo gli alloggi un po’ alla volta.',
     readyTextR: 'Questa regione è completa sulla mappa: {s}. Aggiungiamo gli alloggi un po’ alla volta.', readyTextS: 'Questo distretto è già pronto sulla mappa. Aggiungiamo gli alloggi un po’ alla volta.',
@@ -383,13 +442,13 @@
   // 22. 12.: těsněji (sever Skandinávie a východ Ukrajiny se uříznou, ať je střední Evropa větší; dostupné posunem a oddálením)
   var KRAJNI_BODY = [[-24.5, 64.2], [-16, 66.4], [5, 64], [25, 65.5], [30.5, 52], [30.5, 46.5], [24.8, 34.8], [15.1, 36.6],
     [-5.6, 36], [-9.5, 38.7], [-10.5, 52]];
-  // pevné umístění popisků 9 států katalogu na mapě Evropy [kotva popisku, bod ve státě]; mimo stát (SI, HR) s krátkou čarou
+  // pevné umístění popisků států katalogu na mapě Evropy [kotva popisku, bod ve státě]; mimo stát (SI, HR) s krátkou čarou
   var KOTVY = {
     DE: [[10.2, 51.3]], PL: [[19.3, 52.3]], CZ: [[15.4, 49.8]], SK: [[19.55, 48.72]], AT: [[13.9, 47.55]], HU: [[19.3, 47.05]],
-    SI: [[12.4, 45.55], [14.6, 46.1]], HR: [[16.9, 43.9], [16.1, 45.35]], IT: [[12.4, 42.6]]
+    SI: [[12.4, 45.55], [14.6, 46.1]], HR: [[16.9, 43.9], [16.1, 45.35]], IT: [[12.4, 42.6]], FR: [[2.2, 46.9]], CH: [[8.2, 46.8]]
   };
   // když se název do státu nevejde (Slovensko na menší mapě), jde vedle na východ s krátkou čarou
-  var KOTVY_VEN = { SK: [[24.6, 49.05], [21.2, 48.75]], CZ: [[15.4, 51.15], [15.4, 50.1]], AT: [[11.6, 46.75], [13.6, 47.3]], HU: [[21.4, 46.25], [19.6, 46.9]] };
+  var KOTVY_VEN = { SK: [[24.6, 49.05], [21.2, 48.75]], CZ: [[15.4, 51.15], [15.4, 50.1]], AT: [[11.6, 46.75], [13.6, 47.3]], HU: [[21.4, 46.25], [19.6, 46.9]], CH: [[4.6, 41.9], [7.6, 46.4]] };
   // celé území, kam jde mapu posunout (data jsou oříznutá na -32..95 / 12..78, viz build_geo.sh)
   var SVET = { x0: -50, x1: 95, y0: 12, y1: 82 }, ramec = null;
   var zemeIndex = {};
@@ -784,7 +843,7 @@
       var kotva = x.p === 2 && KOTVY[x.f.properties.id], kotvaCara = null, kotvaOk = false;
       if (kotva) {
         // malé státy menším písmem; kotva musí být volná, jinak běžné hledání místa
-        var malyStat = { CZ: 1, SK: 1, AT: 1, HU: 1, SI: 1, HR: 1 }[x.f.properties.id];
+        var malyStat = { CZ: 1, SK: 1, AT: 1, HU: 1, SI: 1, HR: 1, CH: 1 }[x.f.properties.id];
         [1, 0.88, 0.78].some(function (m) {
           f0 = fs * (maly ? 0.86 : 0.92) * (malyStat ? 0.9 : 1) * m;
           w = nazev.length * f0 * 0.56 + 4 / kk; h = f0 * 1.25;
@@ -1017,13 +1076,24 @@
     return frag;
   }
 
+  // CH, FR, SI (26. 12. 2026): vlastní slova pro kantony, departementy a občiny (jinde regiony a okresy)
+  var READY2 = {
+    cs: {"chR": ["kanton", "kantony", "kantonů"], "chS": ["okres", "okresy", "okresů"], "frS": ["departement", "departementy", "departementů"], "siS": ["občina", "občiny", "občin"], "stat": "Mapa je hotová: {r} a {s}. Ubytování sem přidáváme postupně.", "okres": "Oblast je na mapě připravená. Ubytování sem přidáváme postupně."},
+    sk: {"chR": ["kantón", "kantóny", "kantónov"], "chS": ["okres", "okresy", "okresov"], "frS": ["departement", "departementy", "departementov"], "siS": ["občina", "občiny", "občín"], "stat": "Mapa je hotová: {r} a {s}. Ubytovanie sem pridávame postupne.", "okres": "Oblasť je na mape pripravená. Ubytovanie sem pridávame postupne."},
+    en: {"chR": ["canton", "cantons", "cantons"], "chS": ["district", "districts", "districts"], "frS": ["department", "departments", "departments"], "siS": ["municipality", "municipalities", "municipalities"], "stat": "The map is complete: {r} and {s}. We are adding places to stay step by step.", "okres": "This area is ready on the map. We are adding places to stay step by step."},
+    de: {"chR": ["Kanton", "Kantone", "Kantone"], "chS": ["Bezirk", "Bezirke", "Bezirke"], "frS": ["Département", "Départements", "Départements"], "siS": ["Gemeinde", "Gemeinden", "Gemeinden"], "stat": "Die Karte ist fertig: {r} und {s}. Unterkünfte kommen nach und nach dazu.", "okres": "Dieses Gebiet ist auf der Karte bereit. Unterkünfte kommen nach und nach dazu."},
+    pl: {"chR": ["kanton", "kantony", "kantonów"], "chS": ["okręg", "okręgi", "okręgów"], "frS": ["departament", "departamenty", "departamentów"], "siS": ["gmina", "gminy", "gmin"], "stat": "Mapa jest gotowa: {r} i {s}. Noclegi dodajemy stopniowo.", "okres": "Ten obszar jest już gotowy na mapie. Noclegi dodajemy stopniowo."},
+    hu: {"chR": ["kanton", "kanton", "kanton"], "chS": ["járás", "járás", "járás"], "frS": ["megye", "megye", "megye"], "siS": ["község", "község", "község"], "stat": "A térkép elkészült: {r} és {s}. A szállásokat folyamatosan töltjük fel.", "okres": "Ez a terület már elkészült a térképen. A szállásokat folyamatosan töltjük fel."},
+    it: {"chR": ["cantone", "cantoni", "cantoni"], "chS": ["distretto", "distretti", "distretti"], "frS": ["dipartimento", "dipartimenti", "dipartimenti"], "siS": ["comune", "comuni", "comuni"], "stat": "La mappa è completa: {r} e {s}. Aggiungiamo gli alloggi un po’ alla volta.", "okres": "Questa zona è già pronta sulla mappa. Aggiungiamo gli alloggi un po’ alla volta."}
+  };
   function prazdnyStav() {
     var box = el('div', 'brzy');
     box.appendChild(el('p', 'brzy__titul', t('readyTitle')));
-    var g = GEO.staty[state.c], txt;
-    if (state.s) txt = t('readyTextS');
+    var g = GEO.staty[state.c], txt, c = state.c, w = READY2[lang], jiny = c === 'ch' || c === 'fr' || c === 'si';
+    function mnoz(n, key) { return tvar(n, (jiny && w[c + (key === 'regions' ? 'R' : 'S')]) || t(key)); }
+    if (state.s) txt = jiny ? w.okres : t('readyTextS');
     else if (state.r) { var n = g.sub.filter(function (f) { return f.properties.parent === state.r; }).length; txt = t('readyTextR').replace('{s}', nf(n) + ' ' + mnoz(n, 'districts')); }
-    else txt = t('readyText').replace('{r}', nf(g.regions.length) + ' ' + mnoz(g.regions.length, 'regions')).replace('{s}', nf(g.sub.length) + ' ' + mnoz(g.sub.length, 'districts'));
+    else txt = (jiny ? w.stat : t('readyText')).replace('{r}', nf(g.regions.length) + ' ' + mnoz(g.regions.length, 'regions')).replace('{s}', nf(g.sub.length) + ' ' + mnoz(g.sub.length, 'districts'));
     box.appendChild(el('p', null, txt));
     return box;
   }
@@ -1356,6 +1426,40 @@
         { r: 'PL-DS', s: 'powiat jeleniogórski', n: ['Karpacz a Krkonoše', 'Karpacz a Krkonoše', 'Karpacz and the Giant Mts.', 'Karpacz und Riesengebirge', 'Karpacz i Karkonosze', 'Karpacz és az Óriás-hegység', 'Karpacz e i Monti dei Giganti'], t: ['Hory', 'Hory', 'Mountains', 'Berge', 'Góry', 'Hegyek', 'Montagna'] },
         { r: 'PL-DS', s: 'Wrocław', n: ['Vratislav', 'Vroclav', 'Wrocław', 'Breslau', 'Wrocław', 'Wrocław', 'Breslavia'], t: ['Historické město', 'Historické mesto', 'Historic city', 'Historische Stadt', 'Zabytkowe miasto', 'Történelmi város', 'Città storica'] }
       ]
+    },
+    // 26. 12. 2026 (Láďa: Švýcarsko, Francie, Slovinsko)
+    ch: {
+      sub: ["Alpy, jezera a lyžařská střediska.", "Alpy, jazerá a lyžiarske strediská.", "The Alps, lakes and ski resorts.", "Alpen, Seen und Skigebiete.", "Alpy, jeziora i ośrodki narciarskie.", "Alpok, tavak és síközpontok.", "Alpi, laghi e stazioni sciistiche."],
+      karty: [
+        { r: 'CH021', s: "Interlaken-Oberhasli", n: ["Interlaken a Jungfrau", "Interlaken a Jungfrau", "Interlaken and Jungfrau", "Interlaken und Jungfrau", "Interlaken i Jungfrau", "Interlaken és Jungfrau", "Interlaken e Jungfrau"], t: ["Jezera a hory", "Jazerá a hory", "Lakes and mountains", "Seen und Berge", "Jeziora i góry", "Tavak és hegyek", "Laghi e montagne"] },
+        { r: 'CH012', s: "Visp", n: ["Zermatt a Matterhorn", "Zermatt a Matterhorn", "Zermatt and Matterhorn", "Zermatt und Matterhorn", "Zermatt i Matterhorn", "Zermatt és Matterhorn", "Zermatt e Matterhorn"], t: ["Hory celý rok", "Hory celý rok", "Mountains all year", "Berge das ganze Jahr", "Góry przez cały rok", "Hegyek egész évben", "Montagna tutto l’anno"] },
+        { r: 'CH056', s: "Prättigau / Davos", n: ["Davos a Klosters", "Davos a Klosters", "Davos and Klosters", "Davos und Klosters", "Davos i Klosters", "Davos és Klosters", "Davos e Klosters"], t: ["Lyžování", "Lyžovanie", "Skiing", "Skifahren", "Narty", "Síelés", "Sci"] },
+        { r: 'CH056', s: "Maloja", n: ["Svatý Mořic a Engadin", "Svätý Moric a Engadin", "St. Moritz and Engadin", "St. Moritz und Engadin", "St. Moritz i Engadyna", "St. Moritz és Engadin", "St. Moritz ed Engadina"], t: ["Lyžování", "Lyžovanie", "Skiing", "Skifahren", "Narty", "Síelés", "Sci"] },
+        { r: 'CH061', s: "Luzern-Stadt", n: ["Lucern", "Luzern", "Lucerne", "Luzern", "Lucerna", "Luzern", "Lucerna"], t: ["Jezera a hory", "Jazerá a hory", "Lakes and mountains", "Seen und Berge", "Jeziora i góry", "Tavak és hegyek", "Laghi e montagne"] },
+        { r: 'CH070', s: "Lugano", n: ["Lugano", "Lugano", "Lugano", "Lugano", "Lugano", "Lugano", "Lugano"], t: ["Jezera a hory", "Jazerá a hory", "Lakes and mountains", "Seen und Berge", "Jeziora i góry", "Tavak és hegyek", "Laghi e montagne"] }
+      ]
+    },
+    fr: {
+      sub: ["Alpy, Azurové pobřeží, Paříž i Alsasko.", "Alpy, Azúrové pobrežie, Paríž aj Alsasko.", "The Alps, the French Riviera, Paris and Alsace.", "Alpen, Côte d’Azur, Paris und Elsass.", "Alpy, Lazurowe Wybrzeże, Paryż i Alzacja.", "Alpok, Côte d’Azur, Párizs és Elzász.", "Alpi, Costa Azzurra, Parigi e Alsazia."],
+      karty: [
+        { r: 'FR1', s: "Paris", n: ["Paříž", "Paríž", "Paris", "Paris", "Paryż", "Párizs", "Parigi"], t: ["Město a kultura", "Mesto a kultúra", "City and culture", "Stadt und Kultur", "Miasto i kultura", "Város és kultúra", "Città e cultura"] },
+        { r: 'FRL', s: "Alpes-Maritimes", n: ["Nice a Azurové pobřeží", "Nice a Azúrové pobrežie", "Nice and the Riviera", "Nizza und Côte d’Azur", "Nicea i Lazurowe Wybrzeże", "Nizza és a Côte d’Azur", "Nizza e Costa Azzurra"], t: ["Moře a pláže", "More a pláže", "Sea and beaches", "Meer und Strände", "Morze i plaże", "Tenger és strandok", "Mare e spiagge"] },
+        { r: 'FRK', s: "Haute-Savoie", n: ["Chamonix a Mont Blanc", "Chamonix a Mont Blanc", "Chamonix and Mont Blanc", "Chamonix und Mont Blanc", "Chamonix i Mont Blanc", "Chamonix és Mont Blanc", "Chamonix e Monte Bianco"], t: ["Hory celý rok", "Hory celý rok", "Mountains all year", "Berge das ganze Jahr", "Góry przez cały rok", "Hegyek egész évben", "Montagna tutto l’anno"] },
+        { r: 'FRK', s: "Savoie", n: ["Val Thorens a Tignes", "Val Thorens a Tignes", "Val Thorens and Tignes", "Val Thorens und Tignes", "Val Thorens i Tignes", "Val Thorens és Tignes", "Val Thorens e Tignes"], t: ["Lyžování", "Lyžovanie", "Skiing", "Skifahren", "Narty", "Síelés", "Sci"] },
+        { r: 'FRF', s: "Haut-Rhin", n: ["Alsasko a Colmar", "Alsasko a Colmar", "Alsace and Colmar", "Elsass und Colmar", "Alzacja i Colmar", "Elzász és Colmar", "Alsazia e Colmar"], t: ["Víno a městečka", "Víno a mestečká", "Wine and villages", "Wein und Dörfer", "Wino i miasteczka", "Bor és kisvárosok", "Vino e borghi"] },
+        { r: 'FRM', n: ["Korsika", "Korzika", "Corsica", "Korsika", "Korsyka", "Korzika", "Corsica"], t: ["Moře a pláže", "More a pláže", "Sea and beaches", "Meer und Strände", "Morze i plaże", "Tenger és strandok", "Mare e spiagge"] }
+      ]
+    },
+    si: {
+      sub: ["Julské Alpy, jezera, lázně a Jadran.", "Júlske Alpy, jazerá, kúpele a Jadran.", "The Julian Alps, lakes, spas and the Adriatic.", "Julische Alpen, Seen, Thermen und Adria.", "Alpy Julijskie, jeziora, termy i Adriatyk.", "Júliai-Alpok, tavak, fürdők és az Adria.", "Alpi Giulie, laghi, terme e Adriatico."],
+      karty: [
+        { r: 'SI042', s: "Bled", n: ["Bled", "Bled", "Bled", "Bled", "Bled", "Bled", "Bled"], t: ["Jezera a hory", "Jazerá a hory", "Lakes and mountains", "Seen und Berge", "Jeziora i góry", "Tavak és hegyek", "Laghi e montagne"] },
+        { r: 'SI042', s: "Kranjska Gora", n: ["Kranjska Gora", "Kranjska Gora", "Kranjska Gora", "Kranjska Gora", "Kranjska Gora", "Kranjska Gora", "Kranjska Gora"], t: ["Lyžování", "Lyžovanie", "Skiing", "Skifahren", "Narty", "Síelés", "Sci"] },
+        { r: 'SI042', s: "Bohinj", n: ["Bohinj", "Bohinj", "Bohinj", "Bohinj", "Bohinj", "Bohinj", "Bohinj"], t: ["Jezera a hory", "Jazerá a hory", "Lakes and mountains", "Seen und Berge", "Jeziora i góry", "Tavak és hegyek", "Laghi e montagne"] },
+        { r: 'SI044', s: "Piran", n: ["Piran a Portorož", "Piran a Portorož", "Piran and Portorož", "Piran und Portorož", "Piran i Portorož", "Piran és Portorož", "Piran e Portorož"], t: ["Moře a pláže", "More a pláže", "Sea and beaches", "Meer und Strände", "Morze i plaże", "Tenger és strandok", "Mare e spiagge"] },
+        { r: 'SI034', s: "Rogaška Slatina", n: ["Rogaška Slatina", "Rogaška Slatina", "Rogaška Slatina", "Rogaška Slatina", "Rogaška Slatina", "Rogaška Slatina", "Rogaška Slatina"], t: ["Termální lázně", "Termálne kúpele", "Thermal spas", "Thermalbäder", "Termy", "Termálfürdők", "Terme"] },
+        { r: 'SI041', s: "Ljubljana", n: ["Lublaň", "Ľubľana", "Ljubljana", "Ljubljana", "Lublana", "Ljubljana", "Lubiana"], t: ["Město a kultura", "Mesto a kultúra", "City and culture", "Stadt und Kultur", "Miasto i kultura", "Város és kultúra", "Città e cultura"] }
+      ]
     }
   };
   function jl(arr) { return arr[JIDX[lang]]; }
@@ -1369,7 +1473,7 @@
 
   function prepinacTipu(akt) {
     var box = document.getElementById('tipy-staty'); box.textContent = '';
-    [[null, t('tipsAll')], ['cz'], ['sk'], ['at'], ['pl'], ['hu']].forEach(function (x) {
+    [[null, t('tipsAll')], ['cz'], ['sk'], ['at'], ['pl'], ['hu'], ['ch'], ['fr'], ['si']].forEach(function (x) {
       var b = el('button', null, x[1] || stat(x[0])); b.type = 'button';
       b.setAttribute('aria-pressed', String(akt === x[0]));
       b.addEventListener('click', function () { if (akt !== x[0]) jdi(x[0] ? { c: x[0] } : {}, true); });
